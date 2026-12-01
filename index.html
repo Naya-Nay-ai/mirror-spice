@@ -430,8 +430,12 @@ section{padding:44px 0 6px}
 .recipe p.intro{color:var(--ink2); font-size:14px; margin:0 0 6px}
 .recipe h4{font-family:"Kaisei Decol",serif; font-size:15px; margin:16px 0 6px; color:var(--red)}
 .ing{display:grid; grid-template-columns:1fr; gap:2px 18px; font-size:13.5px; color:var(--ink2); margin:0; padding:0; list-style:none}
-.ing li{border-bottom:1px dotted var(--line); padding:4px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; align-items:baseline}
-.ing li b{color:var(--ink); font-weight:700; white-space:nowrap; text-align:right}
+/* Keep ingredient names readable even when quantities include long notes. */
+/* Each ingredient is a flexible row. Wrap whole name/amount groups instead of squeezing Japanese into single-character columns. */
+.ing li{border-bottom:1px dotted var(--line); padding:4px 0; display:flex; flex-wrap:wrap; gap:3px 12px; align-items:baseline; justify-content:space-between}
+.ing li .ing-name{flex:1 1 150px; min-width:0; overflow-wrap:break-word}
+.ing li .ing-amount{flex:1 1 140px; min-width:0; text-align:right; overflow-wrap:break-word}
+.ing li b{color:var(--ink); font-weight:700; white-space:normal; text-align:inherit}
 .steps{margin:0; padding-left:1.35em; font-size:14px; color:var(--ink2)}
 .steps li{margin:6px 0}
 .steps li::marker{color:var(--red); font-weight:900}
@@ -448,7 +452,7 @@ section{padding:44px 0 6px}
 /* ---------- 基本のスパイスカレー（横長カード＋水分の分岐図） ---------- */
 .recipe.wide{grid-column:1/-1}
 .recipe.wide .r-photo{aspect-ratio:16/6.2}
-.recipe.wide .ing{grid-template-columns:1fr 1fr}
+.recipe.wide .ing{grid-template-columns:1fr}
 .branch{margin-top:16px}
 .branch-base{
   background:var(--brown-soft); border:1.5px solid var(--brown); border-radius:14px;
@@ -2612,17 +2616,17 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           </div>
           <h4>材料（ベース分・水分と野菜は上の図から）</h4>
           <ul class="ing">
-            <li>玉ねぎ<b>2個</b></li>
-            <li>メイン具材（鶏もも・豚・牛・エビなど）<b>300g</b></li>
-            <li>合わせる野菜（分岐ごとに・上の図参照）<b>適量</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>各小さじ1</b></li>
-            <li>油<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/4〜</b></li>
-            <li>塩<b>小さじ1（目安）</b></li>
-            <li>水分（トマト缶／ヨーグルト／ココナッツミルク）<b>上の図の分量</b></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name">メイン具材（鶏もも・豚・牛・エビなど）</span><span class="ing-amount"><b>300g</b></span></li>
+            <li><span class="ing-name">合わせる野菜（分岐ごとに・上の図参照）</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>各小さじ1</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/4〜</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1（目安）</b></span></li>
+            <li><span class="ing-name">水分（トマト缶／ヨーグルト／ココナッツミルク）</span><span class="ing-amount"><b>上の図の分量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2663,19 +2667,19 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">缶詰のひよこ豆を使えば煮込み時間は短くてOK。クミンを「シード」と「パウダー」で二度使いするのが、このレシピ一番のマニアポイントです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>ひよこ豆（缶・水煮）<b>1缶（約240g）</b></li>
-            <li>玉ねぎ<b>1個</b></li>
-            <li>トマト缶（カット）<b>1/2缶</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>各小さじ1</b></li>
-            <li>油<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/4〜</b></li>
-            <li>塩<b>小さじ1弱</b></li>
-            <li>水<b>150ml</b></li>
-            <li><button class="ing-link" type="button" data-open="amchur">アムチュール</button>（仕上げ・任意）<b>小さじ1/2</b></li>
+            <li><span class="ing-name">ひよこ豆（缶・水煮）</span><span class="ing-amount"><b>1缶（約240g）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">トマト缶（カット）</span><span class="ing-amount"><b>1/2缶</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>各小さじ1</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/4〜</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1弱</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>150ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="amchur">アムチュール</button>（仕上げ・任意）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2710,14 +2714,14 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">インドの家庭の定番おかず。「ジーラ」はクミンのこと。じゃがいもと油とクミン、それだけでごはんが進む一品です。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>じゃがいも<b>3個</b></li>
-            <li>油<b>大さじ1.5</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">マスタードシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/3</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>レモン汁（仕上げ）<b>小さじ1</b></li>
+            <li><span class="ing-name">じゃがいも</span><span class="ing-amount"><b>3個</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">マスタードシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">レモン汁（仕上げ）</span><span class="ing-amount"><b>小さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2751,12 +2755,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">鮮やかな黄色がかわいい、温かいミルクドリンク。夜のリラックスタイムにも。ブラックペッパーひとつまみが、実は科学的にも理にかなった相棒です。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>牛乳または豆乳<b>200ml</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/4</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button><b>ひとつまみ</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>ひとつまみ</b></li>
-            <li>はちみつ<b>小さじ1〜</b></li>
+            <li><span class="ing-name">牛乳または豆乳</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">はちみつ</span><span class="ing-amount"><b>小さじ1〜</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2790,15 +2794,15 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ホールスパイスを砕いて煮出す、本格派のマサラチャイ。エスプレッソショットを足せば、コーヒー好きにはたまらない「ダーティチャイ」にもなります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>水<b>200ml</b></li>
-            <li>牛乳<b>200ml</b></li>
-            <li>紅茶（アッサムなど）<b>大さじ1.5</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1/2本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>3粒</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（薄切り）<b>2〜3枚</b></li>
-            <li>砂糖<b>大さじ1.5〜</b></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">紅茶（アッサムなど）</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1/2本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>3粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（薄切り）</span><span class="ing-amount"><b>2〜3枚</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>大さじ1.5〜</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2836,20 +2840,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ベンガル地方の「パンチフォロン」＝5種のホールスパイスを丸ごと油で弾けさせる炒め煮です。じゃがいも、カリフラワー、かぼちゃ、いんげんと、甘みのある野菜がよく合います。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>じゃがいも<b>2個</b></li>
-            <li>カリフラワー<b>1/3個</b></li>
-            <li>かぼちゃ<b>150g</b></li>
-            <li>いんげん<b>6本</b></li>
-            <li>油<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="nigella">ニゲラ</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="fennel">フェンネルシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">マスタードシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="fenugreek">フェヌグリーク</button><b>小さじ1/4</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/3</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>砂糖<b>ひとつまみ</b></li>
+            <li><span class="ing-name">じゃがいも</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name">カリフラワー</span><span class="ing-amount"><b>1/3個</b></span></li>
+            <li><span class="ing-name">かぼちゃ</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">いんげん</span><span class="ing-amount"><b>6本</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="nigella">ニゲラ</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="fennel">フェンネルシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">マスタードシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="fenugreek">フェヌグリーク</button></span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2887,18 +2891,18 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">南インドの胡椒スープ「ラッサム」の家庭版。タマリンドの甘酸っぱさと、挽きたてペッパーの辛さが主役です。さらっと飲めるのに、芯のある味に仕上がります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>トマト<b>2個</b></li>
-            <li><button class="ing-link" type="button" data-open="tamarind">タマリンドペースト</button><b>大さじ1</b></li>
-            <li>水<b>500ml</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（潰す）<b>1片</b></li>
-            <li>油<b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">マスタードシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="curryleaf">カレーリーフ</button><b>1枝（約10枚）</b></li>
-            <li>乾燥<button class="ing-link" type="button" data-open="chili">チリ</button><b>1本</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/4</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（粗挽き）<b>小さじ1/2</b></li>
-            <li>塩<b>小さじ1/2〜</b></li>
+            <li><span class="ing-name">トマト</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="tamarind">タマリンドペースト</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>500ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（潰す）</span><span class="ing-amount"><b>1片</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">マスタードシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="curryleaf">カレーリーフ</button></span><span class="ing-amount"><b>1枝（約10枚）</b></span></li>
+            <li><span class="ing-name">乾燥<button class="ing-link" type="button" data-open="chili">チリ</button></span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（粗挽き）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2〜</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2932,18 +2936,18 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">タイの「トムカーガイ」を家庭向けにアレンジした、ココナッツミルクの白いスープです。生姜では出ない、爽やかで突き抜ける香りが主役。ガランガルは香りを出すためのもので、スライス自体は食べずに取り出します。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>150g</b></li>
-            <li>しめじ（またはふくろ茸）<b>1/2パック</b></li>
-            <li>ココナッツミルク<b>400ml</b></li>
-            <li>水<b>200ml</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（薄切り）<b>5〜6枚</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button>（あれば）<b>1本</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button>（あれば）<b>2枚</b></li>
-            <li>乾燥<button class="ing-link" type="button" data-open="chili">チリ</button><b>1〜2本</b></li>
-            <li>ナンプラー<b>大さじ1.5</b></li>
-            <li>ライム汁（またはレモン汁）<b>大さじ1.5</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>（仕上げ）<b>適量</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">しめじ（またはふくろ茸）</span><span class="ing-amount"><b>1/2パック</b></span></li>
+            <li><span class="ing-name">ココナッツミルク</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（薄切り）</span><span class="ing-amount"><b>5〜6枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button>（あれば）</span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button>（あれば）</span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name">乾燥<button class="ing-link" type="button" data-open="chili">チリ</button></span><span class="ing-amount"><b>1〜2本</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name">ライム汁（またはレモン汁）</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>（仕上げ）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -2980,20 +2984,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">中国・東アジア編の看板レシピ。「辣（チリの辛さ）」と「麻（花椒の痺れ）」の重ねがけが主役です。豆板醤と花椒粉はスーパーで揃うので、意外と身近に作れます。仕上げの粉山椒で柑橘の香りを足すのが、この図鑑流のアレンジ。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>絹ごし豆腐<b>1丁（300g）</b></li>
-            <li>豚ひき肉<b>150g</b></li>
-            <li>豆板醤<b>大さじ1</b></li>
-            <li>甜麺醤<b>大さじ1</b></li>
-            <li>豆豉（あれば）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（みじん切り）<b>各1片分</b></li>
-            <li>長ねぎ（みじん切り）<b>1/2本分</b></li>
-            <li>水<b>150ml</b></li>
-            <li>醤油<b>小さじ2</b></li>
-            <li>酒<b>大さじ1</b></li>
-            <li>砂糖<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="sichuan">花椒</button>粉<b>小さじ1/2〜</b></li>
-            <li><button class="ing-link" type="button" data-open="sansho">粉山椒</button>（仕上げ）<b>少々</b></li>
-            <li>ラー油・片栗粉<b>各適量</b></li>
+            <li><span class="ing-name">絹ごし豆腐</span><span class="ing-amount"><b>1丁（300g）</b></span></li>
+            <li><span class="ing-name">豚ひき肉</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">豆板醤</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">甜麺醤</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">豆豉（あれば）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（みじん切り）</span><span class="ing-amount"><b>各1片分</b></span></li>
+            <li><span class="ing-name">長ねぎ（みじん切り）</span><span class="ing-amount"><b>1/2本分</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>150ml</b></span></li>
+            <li><span class="ing-name">醤油</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">酒</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="sichuan">花椒</button>粉</span><span class="ing-amount"><b>小さじ1/2〜</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="sansho">粉山椒</button>（仕上げ）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">ラー油・片栗粉</span><span class="ing-amount"><b>各適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3029,18 +3033,18 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">台湾の食堂の顔、滷肉飯（ルーローハン）の家庭版。決め手は五香粉——ブレンドページの自家製でも、市販品でもOK。甘草は「あれば」で、まろやかな甘みが一段深くなります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>豚バラ肉（塊または厚切り）<b>400g</b></li>
-            <li>ゆで卵<b>2個</b></li>
-            <li>ごはん<b>2〜3膳分</b></li>
-            <li>水<b>300ml</b></li>
-            <li>醤油<b>大さじ3</b></li>
-            <li>酒<b>大さじ2</b></li>
-            <li>砂糖（または氷砂糖）<b>大さじ1.5</b></li>
-            <li>オイスターソース<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-fivespice">五香粉</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="staranise">スターアニス</button><b>1個</b></li>
-            <li><button class="ing-link" type="button" data-open="licorice">甘草</button>スライス（あれば）<b>2枚</b></li>
-            <li>ねぎの青い部分・<button class="ing-link" type="button" data-open="ginger">生姜</button><b>各適量</b></li>
+            <li><span class="ing-name">豚バラ肉（塊または厚切り）</span><span class="ing-amount"><b>400g</b></span></li>
+            <li><span class="ing-name">ゆで卵</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name">ごはん</span><span class="ing-amount"><b>2〜3膳分</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>300ml</b></span></li>
+            <li><span class="ing-name">醤油</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">酒</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">砂糖（または氷砂糖）</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name">オイスターソース</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-fivespice">五香粉</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="staranise">スターアニス</button></span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="licorice">甘草</button>スライス（あれば）</span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name">ねぎの青い部分・<button class="ing-link" type="button" data-open="ginger">生姜</button></span><span class="ing-amount"><b>各適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3070,11 +3074,11 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ティムールを主役にした一品です。下味はティムールと砂糖だけ。<br>塩コショウは不要、にんにく・しょうがも使わない、シンプルな味付けです。砂糖とスパイスとお肉をビニール袋に入れて馴染ませ、片栗粉か小麦粉を薄くまぶして揚げ焼きに。<br>一枚肉のまま、ポークピカタや竜田揚げのように薄い衣がついた仕上がりで、柑橘のような香りとやさしい痺れが厚切り肉にしっかり移ります。補足として、鶏もも肉でもおいしくできます。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li><span>豚厚切り肉（一枚のまま使う）</span><b>2枚</b></li>
-            <li><span><button class="ing-link" type="button" data-open="timut">ティムールペッパー</button>（軽く砕いた粒と粉）</span><b>小さじ1程度（目安）</b></li>
-            <li><span>砂糖</span><b>大さじ1</b></li>
-            <li><span>片栗粉か小麦粉</span><b>適量</b></li>
-            <li><span>油（揚げ焼き用）</span><b>適量</b></li>
+            <li><span class="ing-name"><span>豚厚切り肉（一枚のまま使う）</span></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><span><button class="ing-link" type="button" data-open="timut">ティムールペッパー</button>（軽く砕いた粒と粉）</span></span><span class="ing-amount"><b>小さじ1程度（目安）</b></span></li>
+            <li><span class="ing-name"><span>砂糖</span></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><span>片栗粉か小麦粉</span></span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name"><span>油（揚げ焼き用）</span></span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3112,20 +3116,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">乾燥レンズ豆は下茹でいらずで、そのまま煮込めるのが便利。ひき肉の旨みに豆のホクホク感が加わる、平日にも作りやすいキーマ風です。材料はどれもスーパーで揃います。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>合いびき肉（または豚ひき肉）<b>250g</b></li>
-            <li>乾燥レンズ豆<b>80g</b></li>
-            <li>玉ねぎ（みじん切り）<b>1個</b></li>
-            <li>トマト缶（カット）<b>1/2缶</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>各小さじ1</b></li>
-            <li>油<b>大さじ1.5</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/4〜</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button><b>ひとつまみ</b></li>
-            <li>水<b>250ml</b></li>
-            <li>塩<b>小さじ1弱</b></li>
-            <li>ごはん・ゆで卵（お好みで）<b>適量</b></li>
+            <li><span class="ing-name">合いびき肉（または豚ひき肉）</span><span class="ing-amount"><b>250g</b></span></li>
+            <li><span class="ing-name">乾燥レンズ豆</span><span class="ing-amount"><b>80g</b></span></li>
+            <li><span class="ing-name">玉ねぎ（みじん切り）</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">トマト缶（カット）</span><span class="ing-amount"><b>1/2缶</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>各小さじ1</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/4〜</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>250ml</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1弱</b></span></li>
+            <li><span class="ing-name">ごはん・ゆで卵（お好みで）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3160,14 +3164,14 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">キャベツ半玉があっという間に消える、スパイス蒸し炒め。クミンとマスタードの香りの油で蒸すだけなのに、キャベツの甘みがぐっと引き立ちます。カレーの付け合わせにも、そのままごはんのお供にも。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>キャベツ<b>1/4個（約300g）</b></li>
-            <li>油<b>大さじ1.5</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">マスタードシード</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/3</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>レモン汁（仕上げ・任意）<b>小さじ1</b></li>
+            <li><span class="ing-name">キャベツ</span><span class="ing-amount"><b>1/4個（約300g）</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">マスタードシード</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">レモン汁（仕上げ・任意）</span><span class="ing-amount"><b>小さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3203,19 +3207,19 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">市販のグリーンカレーペーストを土台に、図鑑のタイ組ハーブを生で足すと、香りが一段と本格派になります。ペーストの中身は、青唐辛子にレモングラス、ガランガル、コリアンダー、クミンなどをすり潰したもの——つまり図鑑の仲間たちそのものです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>300g</b></li>
-            <li>なす<b>2本</b></li>
-            <li>赤パプリカ<b>1/2個</b></li>
-            <li>グリーンカレーペースト<b>大さじ2〜3</b></li>
-            <li>ココナッツミルク<b>400ml</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button><b>1本</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button><b>2枚</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（薄切り・あれば）<b>3〜4枚</b></li>
-            <li>油<b>大さじ1</b></li>
-            <li>ナンプラー<b>大さじ1.5</b></li>
-            <li>砂糖<b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="basil">バジルの葉</button>（あれば・仕上げ）<b>適量</b></li>
-            <li>ごはん<b>適量</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>300g</b></span></li>
+            <li><span class="ing-name">なす</span><span class="ing-amount"><b>2本</b></span></li>
+            <li><span class="ing-name">赤パプリカ</span><span class="ing-amount"><b>1/2個</b></span></li>
+            <li><span class="ing-name">グリーンカレーペースト</span><span class="ing-amount"><b>大さじ2〜3</b></span></li>
+            <li><span class="ing-name">ココナッツミルク</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button></span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（薄切り・あれば）</span><span class="ing-amount"><b>3〜4枚</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>大さじ1.5</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="basil">バジルの葉</button>（あれば・仕上げ）</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name">ごはん</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3257,25 +3261,25 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">スパイスと一緒に炊き上げる、インドのごちそうごはん。ヨーグルトに漬けた鶏肉と、下茹でしたバスマティ米を重ねて蒸す「重ね蒸し」が本場の作り方です。ホールスパイスの総動員っぷりは、この図鑑のオールスター戦のような一品。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>バスマティ米<b>300g（約2合分）</b></li>
-            <li>鶏もも肉<b>300g</b></li>
-            <li>プレーンヨーグルト<b>150g</b></li>
-            <li>玉ねぎ<b>1個</b></li>
-            <li>トマト<b>1個</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="blackcardamom">ブラックカルダモン</button><b>1粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1/2本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>3粒</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>1枚</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/4〜</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>各小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="saffron">サフラン</button><b>ひとつまみ</b></li>
-            <li>油<b>大さじ3</b></li>
-            <li>塩<b>小さじ1.5（目安）</b></li>
-            <li><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>（仕上げ・あれば）<b>適量</b></li>
+            <li><span class="ing-name">バスマティ米</span><span class="ing-amount"><b>300g（約2合分）</b></span></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>300g</b></span></li>
+            <li><span class="ing-name">プレーンヨーグルト</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">トマト</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="blackcardamom">ブラックカルダモン</button></span><span class="ing-amount"><b>1粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1/2本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>3粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>1枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/4〜</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>・<button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>各小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="saffron">サフラン</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1.5（目安）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>（仕上げ・あれば）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3309,13 +3313,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">デザート編の最初は、インドのお祝い菓子「キール」。牛乳でお米をゆっくり煮た、やさしい甘さのライスプディングです。<br>カルダモンの華やかな香りが主役で、サフランの金色が少しだけ特別感を足してくれます。温かいままでも、冷やしてもおいしい一品。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>米<b>50g</b></li>
-            <li>牛乳<b>800ml</b></li>
-            <li>砂糖<b>大さじ4〜5</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="saffron">サフラン</button><b>ひとつまみ</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>仕上げに少々</b></li>
-            <li>ピスタチオ（あれば・砕く）<b>適量</b></li>
+            <li><span class="ing-name">米</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>800ml</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>大さじ4〜5</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="saffron">サフラン</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>仕上げに少々</b></span></li>
+            <li><span class="ing-name">ピスタチオ（あれば・砕く）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3348,14 +3352,14 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">バニラの種の粒々が見える、つやつやのパンナコッタ。材料は少なく、手順も「温めて、冷やす」だけ。仕上げにトンカビーンをごく少量すりおろすと杏仁のような甘い香りが重なりますが、バニラとシナモンだけでも十分ごちそうです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>生クリーム<b>200ml</b></li>
-            <li>牛乳<b>200ml</b></li>
-            <li>砂糖<b>40g</b></li>
-            <li><button class="ing-link" type="button" data-open="vanilla">バニラビーンズ</button><b>1/2本（またはバニラエッセンス小さじ1）</b></li>
-            <li>粉ゼラチン<b>5g</b></li>
-            <li>水（ゼラチン用）<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>仕上げに少々</b></li>
-            <li><button class="ing-link" type="button" data-open="tonka">トンカビーン</button>（あれば・仕上げにごく少量）<b>少々</b></li>
+            <li><span class="ing-name">生クリーム</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>40g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラビーンズ</button></span><span class="ing-amount"><b>1/2本（またはバニラエッセンス小さじ1）</b></span></li>
+            <li><span class="ing-name">粉ゼラチン</span><span class="ing-amount"><b>5g</b></span></li>
+            <li><span class="ing-name">水（ゼラチン用）</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>仕上げに少々</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="tonka">トンカビーン</button>（あれば・仕上げにごく少量）</span><span class="ing-amount"><b>少々</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3389,14 +3393,14 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">チョコレートにシナモンとチリを合わせるのは、メキシコのチョコドリンクに古くからある組み合わせ。チリは「辛くする」ためではなく、後味をほんのり温かくするためのひとつまみです。<br>濃厚なのに最後がすっと軽く、大人寄りのデザートです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>板チョコレート（カカオ70%目安）<b>100g</b></li>
-            <li>生クリーム<b>200ml</b></li>
-            <li>牛乳<b>50ml</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/2＋仕上げ用少々</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ（小さじ1/8目安）</b></li>
-            <li><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button><b>少々</b></li>
-            <li>砂糖<b>小さじ1（チョコの甘さで調整）</b></li>
-            <li>塩<b>ひとつまみ</b></li>
+            <li><span class="ing-name">板チョコレート（カカオ70%目安）</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name">生クリーム</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>50ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2＋仕上げ用少々</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ（小さじ1/8目安）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button></span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1（チョコの甘さで調整）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3430,16 +3434,16 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">鮭のムニエルに、ケッパー入りのレモンバターソースをかける、フランスの家庭料理の定番です。ケッパーの酸味と塩味が、バターのコクをキュッと引き締めます。手順は「焼く→同じフライパンでソースを作る」の2段だけ。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>生鮭<b>2切れ</b></li>
-            <li>塩・<button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>各少々</b></li>
-            <li>小麦粉<b>薄くまぶす程度</b></li>
-            <li>バター<b>20g（焼く用とソース用に半分ずつ）</b></li>
-            <li>オリーブオイル<b>大さじ1</b></li>
-            <li>白ワイン（または酒）<b>大さじ2</b></li>
-            <li>レモン汁<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="caper">ケッパー</button><b>大さじ1〜2（目安）</b></li>
-            <li><button class="ing-link" type="button" data-open="parsley">パセリ</button>（みじん切り）<b>少々</b></li>
-            <li>レモン（くし切り）<b>2切れ</b></li>
+            <li><span class="ing-name">生鮭</span><span class="ing-amount"><b>2切れ</b></span></li>
+            <li><span class="ing-name">塩・<button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>各少々</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>薄くまぶす程度</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>20g（焼く用とソース用に半分ずつ）</b></span></li>
+            <li><span class="ing-name">オリーブオイル</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">白ワイン（または酒）</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="caper">ケッパー</button></span><span class="ing-amount"><b>大さじ1〜2（目安）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="parsley">パセリ</button>（みじん切り）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">レモン（くし切り）</span><span class="ing-amount"><b>2切れ</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3472,16 +3476,16 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">フランスのプワーブル・ベール（緑胡椒ソース）を、家庭で作りやすいクリームベースにした定番ポークソテーです。ティムールのポークソテーとは別系統で、こちらは塩水漬けのグリーンペッパーを軽くつぶしてソースに入れるのが決め手。<br>肉は切らずに一枚のまま盛ります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>豚ロース厚切り<b>2枚（各150g目安）</b></li>
-            <li>塩・<button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>各少々</b></li>
-            <li>小麦粉<b>薄くまぶす程度</b></li>
-            <li>バター<b>15g</b></li>
-            <li>サラダ油<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="greenpepper">グリーンペッパー</button>（塩水漬け）<b>大さじ1〜1と1/2（目安）</b></li>
-            <li>白ワイン（または酒）<b>大さじ3</b></li>
-            <li>生クリーム<b>100ml</b></li>
-            <li>醤油（隠し味）<b>小さじ1（目安）</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">粒マスタード</button>（あれば）<b>小さじ1</b></li>
+            <li><span class="ing-name">豚ロース厚切り</span><span class="ing-amount"><b>2枚（各150g目安）</b></span></li>
+            <li><span class="ing-name">塩・<button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>各少々</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>薄くまぶす程度</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>15g</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="greenpepper">グリーンペッパー</button>（塩水漬け）</span><span class="ing-amount"><b>大さじ1〜1と1/2（目安）</b></span></li>
+            <li><span class="ing-name">白ワイン（または酒）</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">生クリーム</span><span class="ing-amount"><b>100ml</b></span></li>
+            <li><span class="ing-name">醤油（隠し味）</span><span class="ing-amount"><b>小さじ1（目安）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">粒マスタード</button>（あれば）</span><span class="ing-amount"><b>小さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3514,12 +3518,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">三つ葉そのものを主役に味わう、和食の定番おひたしです。さっと茹でて水気をしっかり絞り、だし醤油に浸すだけ。<br>脇役の薬味としてではなく、ひと束まるごと食べるための一品です。仕上げは定番のかつお節に、あればゆずの皮の千切りを散らして、香りを重ねます。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li><button class="ing-link" type="button" data-open="mitsuba">三つ葉</button><b>2束（約100g）</b></li>
-            <li>だし汁<b>100ml</b></li>
-            <li>薄口醤油<b>大さじ1</b></li>
-            <li>みりん<b>大さじ1</b></li>
-            <li>かつお節<b>少々（仕上げ用）</b></li>
-            <li><button class="ing-link" type="button" data-open="yuzu">ゆず</button>の皮の千切り<b>少々（あれば、仕上げ用）</b></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mitsuba">三つ葉</button></span><span class="ing-amount"><b>2束（約100g）</b></span></li>
+            <li><span class="ing-name">だし汁</span><span class="ing-amount"><b>100ml</b></span></li>
+            <li><span class="ing-name">薄口醤油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">みりん</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">かつお節</span><span class="ing-amount"><b>少々（仕上げ用）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="yuzu">ゆず</button>の皮の千切り</span><span class="ing-amount"><b>少々（あれば、仕上げ用）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3553,14 +3557,14 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">田楽味噌に刻んだ木の芽を混ぜる、春の定番のなす田楽です。木の芽味噌の作り方は「味噌・砂糖・みりん・酒を練って、火を止めてから木の芽」が基本形。豆腐やこんにゃく、筍にも使える万能味噌になります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>なす<b>2本</b></li>
-            <li>サラダ油<b>大さじ2</b></li>
-            <li>味噌<b>大さじ2</b></li>
-            <li>砂糖<b>大さじ1（目安）</b></li>
-            <li>みりん<b>大さじ1</b></li>
-            <li>酒<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="konome">木の芽</button><b>6〜8枚（目安）</b></li>
-            <li><button class="ing-link" type="button" data-open="goma">白ごま</button><b>少々</b></li>
+            <li><span class="ing-name">なす</span><span class="ing-amount"><b>2本</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">味噌</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>大さじ1（目安）</b></span></li>
+            <li><span class="ing-name">みりん</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">酒</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="konome">木の芽</button></span><span class="ing-amount"><b>6〜8枚（目安）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="goma">白ごま</button></span><span class="ing-amount"><b>少々</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3594,16 +3598,16 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">韓国のオイムチム（きゅうりの和え物）の基本形です。塩もみで水気を絞ったきゅうりを、コチュカル入りの合わせ調味料で和えるだけ。コチュカルの「色と甘みのある辛さ」が映える、作り置きにも向く一品です。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>きゅうり<b>2本</b></li>
-            <li>塩（塩もみ用）<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="gochukaru">コチュカル</button>（粗挽き）<b>大さじ1（目安）</b></li>
-            <li>醤油<b>小さじ2</b></li>
-            <li>酢<b>小さじ2</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>ごま油<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>少々</b></li>
-            <li><button class="ing-link" type="button" data-open="goma">白ごま</button><b>大さじ1</b></li>
-            <li>青ねぎ（小口切り）<b>1本分</b></li>
+            <li><span class="ing-name">きゅうり</span><span class="ing-amount"><b>2本</b></span></li>
+            <li><span class="ing-name">塩（塩もみ用）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="gochukaru">コチュカル</button>（粗挽き）</span><span class="ing-amount"><b>大さじ1（目安）</b></span></li>
+            <li><span class="ing-name">醤油</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">酢</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">ごま油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="goma">白ごま</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">青ねぎ（小口切り）</span><span class="ing-amount"><b>1本分</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3635,12 +3639,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">乾燥ハイビスカス（ローゼル）を熱湯で蒸らして冷やすだけの、世界中で愛される定番ティーです。エジプトでは「カルカデ」、メキシコでは「アグア・デ・ハマイカ」と呼ばれるものの家庭版。<br>酸味と甘みのバランスは、砂糖の量で好みに寄せてください。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>乾燥<button class="ing-link" type="button" data-open="hibiscus">ハイビスカス</button>（ローゼル）<b>大さじ2〜3（目安）</b></li>
-            <li>熱湯<b>500ml</b></li>
-            <li>砂糖（または蜂蜜）<b>大さじ2〜3（目安）</b></li>
-            <li>レモン汁<b>小さじ2</b></li>
-            <li>氷<b>適量</b></li>
-            <li><button class="ing-link" type="button" data-open="mint">ミントの葉</button>・レモンの輪切り<b>各少々</b></li>
+            <li><span class="ing-name">乾燥<button class="ing-link" type="button" data-open="hibiscus">ハイビスカス</button>（ローゼル）</span><span class="ing-amount"><b>大さじ2〜3（目安）</b></span></li>
+            <li><span class="ing-name">熱湯</span><span class="ing-amount"><b>500ml</b></span></li>
+            <li><span class="ing-name">砂糖（または蜂蜜）</span><span class="ing-amount"><b>大さじ2〜3（目安）</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">氷</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mint">ミントの葉</button>・レモンの輪切り</span><span class="ing-amount"><b>各少々</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3672,15 +3676,15 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">シンガポールやマレーシアで愛される、淡い緑色のシフォンケーキ。パンダンの甘い香りと自然な緑色が主役です。<br>日本では生葉が手に入りにくいので、ここではフリーズドライのパンダンパウダーを使う形が基本。葉がある場合は搾り汁、エッセンスでも作れます。<br>手順は通常のシフォンケーキの標準形（卵黄生地＋メレンゲ＋逆さにして冷ます）です。</p>
           <h4>材料（17cmシフォン型）</h4>
           <ul class="ing">
-            <li>卵黄<b>4個分</b></li>
-            <li>卵白<b>5個分</b></li>
-            <li>砂糖<b>70g（卵黄用20g＋メレンゲ用50g）</b></li>
-            <li>薄力粉<b>80g</b></li>
-            <li><button class="ing-link" type="button" data-open="pandan">パンダンパウダー</button><b>大さじ1（目安）</b></li>
-            <li>ココナッツミルク（または牛乳）<b>60ml</b></li>
-            <li>サラダ油（太白ごま油など無臭のもの）<b>40ml</b></li>
-            <li>塩<b>ひとつまみ</b></li>
-            <li><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button>（あれば）<b>少々</b></li>
+            <li><span class="ing-name">卵黄</span><span class="ing-amount"><b>4個分</b></span></li>
+            <li><span class="ing-name">卵白</span><span class="ing-amount"><b>5個分</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>70g（卵黄用20g＋メレンゲ用50g）</b></span></li>
+            <li><span class="ing-name">薄力粉</span><span class="ing-amount"><b>80g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pandan">パンダンパウダー</button></span><span class="ing-amount"><b>大さじ1（目安）</b></span></li>
+            <li><span class="ing-name">ココナッツミルク（または牛乳）</span><span class="ing-amount"><b>60ml</b></span></li>
+            <li><span class="ing-name">サラダ油（太白ごま油など無臭のもの）</span><span class="ing-amount"><b>40ml</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button>（あれば）</span><span class="ing-amount"><b>少々</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3719,16 +3723,16 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">バター・砂糖・卵・小麦粉が同量の「四同量」が基本のパウンドケーキに、シナモン、カルダモン、ナツメグ、ジンジャーを効かせた、スパイスが主役のシンプルな焼き菓子です。<br>手順は定番のパウンドケーキそのもの。混ぜ方と焼き時間さえ守れば失敗しにくい、確立した作り方です。<br>焼きたてより、ラップで包んで一晩置いた翌日のほうが、スパイスの香りが生地になじんで美味しくなります。</p>
           <h4>材料（18cmパウンド型1本分）</h4>
           <ul class="ing">
-            <li>無塩バター<b>100g</b></li>
-            <li>砂糖<b>100g</b></li>
-            <li>卵<b>2個（約100g）</b></li>
-            <li>薄力粉<b>100g</b></li>
-            <li>ベーキングパウダー<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（できればホールをすりおろす）<b>小さじ1/4</b></li>
-            <li>塩<b>ひとつまみ</b></li>
+            <li><span class="ing-name">無塩バター</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name">卵</span><span class="ing-amount"><b>2個（約100g）</b></span></li>
+            <li><span class="ing-name">薄力粉</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name">ベーキングパウダー</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（できればホールをすりおろす）</span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3768,20 +3772,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">タイの屋台の味、ガパオを、スーパーで手に入るスイートバジルで作る家庭版です。本場はホーリーバジルを使いますが、スイートバジルでも「たっぷりの葉を、火を止めてから入れる」のが守れれば、ちゃんとガパオらしい一皿になります。<br>目玉焼きの縁をカリッとさせるのが、屋台っぽさの仕上げです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>鶏ひき肉<b>250g</b></li>
-            <li><button class="ing-link" type="button" data-open="basil">バジルの葉</button><b>たっぷり2つかみ（約30枚）</b></li>
-            <li>玉ねぎ<b>1/2個</b></li>
-            <li>ピーマン（またはパプリカ）<b>1個</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>1片</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（みじん切り）<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button>（または鷹の爪1本）<b>小さじ1/4〜</b></li>
-            <li>ナンプラー<b>大さじ1</b></li>
-            <li>しょうゆ<b>小さじ1</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>オイスターソース<b>小さじ1（あれば）</b></li>
-            <li>油<b>大さじ1＋目玉焼き用大さじ1</b></li>
-            <li>卵<b>2個</b></li>
-            <li>温かいごはん<b>2杯分</b></li>
+            <li><span class="ing-name">鶏ひき肉</span><span class="ing-amount"><b>250g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="basil">バジルの葉</button></span><span class="ing-amount"><b>たっぷり2つかみ（約30枚）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/2個</b></span></li>
+            <li><span class="ing-name">ピーマン（またはパプリカ）</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>1片</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（みじん切り）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button>（または鷹の爪1本）</span><span class="ing-amount"><b>小さじ1/4〜</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">しょうゆ</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">オイスターソース</span><span class="ing-amount"><b>小さじ1（あれば）</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1＋目玉焼き用大さじ1</b></span></li>
+            <li><span class="ing-name">卵</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name">温かいごはん</span><span class="ing-amount"><b>2杯分</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3817,17 +3821,17 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">パクチーを「薬味」ではなく「葉野菜」として山盛り食べるサラダです。タイのヤム（和え物）の考え方で、ライムとナンプラーのドレッシングが、たっぷりの葉と鶏肉をまとめます。茎も刻んで入れると、香りに奥行きが出ます。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li><button class="ing-link" type="button" data-open="pakuchi">パクチー</button><b>2束（葉と茎で約60g）</b></li>
-            <li>鶏むね肉（またはサラダチキン）<b>150g</b></li>
-            <li>紫玉ねぎ（なければ玉ねぎ）<b>1/4個</b></li>
-            <li>ミニトマト<b>6個</b></li>
-            <li>きゅうり<b>1/2本</b></li>
-            <li>ピーナッツ（砕く）<b>大さじ2</b></li>
-            <li>ライム汁（またはレモン汁）<b>大さじ2</b></li>
-            <li>ナンプラー<b>大さじ1</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ〜小さじ1/4</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ1/2</b></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pakuchi">パクチー</button></span><span class="ing-amount"><b>2束（葉と茎で約60g）</b></span></li>
+            <li><span class="ing-name">鶏むね肉（またはサラダチキン）</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">紫玉ねぎ（なければ玉ねぎ）</span><span class="ing-amount"><b>1/4個</b></span></li>
+            <li><span class="ing-name">ミニトマト</span><span class="ing-amount"><b>6個</b></span></li>
+            <li><span class="ing-name">きゅうり</span><span class="ing-amount"><b>1/2本</b></span></li>
+            <li><span class="ing-name">ピーナッツ（砕く）</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">ライム汁（またはレモン汁）</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ〜小さじ1/4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3864,18 +3868,18 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">エチオピアを代表する鶏の煮込み「ドロ・ワット」を、家庭で再現しやすい形にした一品です。鶏肉は日本で手に入りやすい骨付きの手羽元（ドラメット）で。<br>骨から出る旨みがソースに溶け込み、手で持って食べる本場のスタイルにも合います。決め手は2つ：玉ねぎを油なしでじっくり炒めて甘みと色を引き出すこと、そしてベルベレ（ブレンドのページ参照）を最初に炒めて香りを立てること。<br>本場はニテル・キベ（スパイスで香りづけした澄ましバター）を使いますが、ここではバター＋少量の油で寄せます。ゆで卵を一緒に煮込むのがドロ・ワットの顔です。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>鶏手羽元（骨付きドラメット）<b>600g（10〜12本目安）</b></li>
-            <li>玉ねぎ<b>大3個（約600g）</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-berbere">ベルベレ</button>（市販品、またはブレンドページの配合）<b>大さじ2〜3（辛さは調整）</b></li>
-            <li>バター<b>40g</b></li>
-            <li>サラダ油<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>2片分</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>大さじ1</b></li>
-            <li>トマトペースト<b>大さじ1（あれば）</b></li>
-            <li>水（または鶏ガラスープ）<b>300〜400ml</b></li>
-            <li>ゆで卵<b>4個</b></li>
-            <li>レモン汁<b>大さじ1</b></li>
-            <li>塩<b>小さじ1〜（味を見て）</b></li>
+            <li><span class="ing-name">鶏手羽元（骨付きドラメット）</span><span class="ing-amount"><b>600g（10〜12本目安）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>大3個（約600g）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-berbere">ベルベレ</button>（市販品、またはブレンドページの配合）</span><span class="ing-amount"><b>大さじ2〜3（辛さは調整）</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>40g</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>2片分</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">トマトペースト</span><span class="ing-amount"><b>大さじ1（あれば）</b></span></li>
+            <li><span class="ing-name">水（または鶏ガラスープ）</span><span class="ing-amount"><b>300〜400ml</b></span></li>
+            <li><span class="ing-name">ゆで卵</span><span class="ing-amount"><b>4個</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜（味を見て）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3914,21 +3918,21 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">北インドを代表する、トマトとバターと生クリームのまろやかなカレーです。ヨーグルトとスパイスに漬けた鶏肉を焼いてからソースで煮る、という手順が確立した定番の作り方。<br>そして本場の決め手は、仕上げにカスリメティ（フェヌグリークの乾燥葉）を手で揉んで散らすこと。このひと手間で「お店の香り」になります。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>400g（一口大に切る）</b></li>
-            <li>プレーンヨーグルト<b>100g</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>1片分</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-garam">ガラムマサラ</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/2〜1（辛さは調整）</b></li>
-            <li>塩<b>小さじ1/2（漬け込み用）</b></li>
-            <li>玉ねぎ<b>1/2個（みじん切り）</b></li>
-            <li>トマト缶（カットまたはホール）<b>1缶（400g）</b></li>
-            <li>バター<b>40g</b></li>
-            <li>生クリーム<b>100ml</b></li>
-            <li>砂糖<b>小さじ1〜2</b></li>
-            <li><button class="ing-link" type="button" data-open="kasurimethi">カスリメティ</button><b>大さじ1</b></li>
-            <li>塩<b>適量（仕上げの味付け）</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>400g（一口大に切る）</b></span></li>
+            <li><span class="ing-name">プレーンヨーグルト</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>1片分</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-garam">ガラムマサラ</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/2〜1（辛さは調整）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2（漬け込み用）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/2個（みじん切り）</b></span></li>
+            <li><span class="ing-name">トマト缶（カットまたはホール）</span><span class="ing-amount"><b>1缶（400g）</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>40g</b></span></li>
+            <li><span class="ing-name">生クリーム</span><span class="ing-amount"><b>100ml</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1〜2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kasurimethi">カスリメティ</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>適量（仕上げの味付け）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -3966,15 +3970,15 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">レバノンなどレバント地方の朝ごはんの定番「マヌーシェ」。薄くのばしたパン生地に、ザアタルをオリーブオイルで溶いたペーストを塗って焼くだけの、驚くほどシンプルな一品です。<br>焼きたてにトマト、きゅうり、ミントをのせて巻いて食べるのが本場流。生地は市販のピザ生地やナンでも代用できます。</p>
           <h4>材料（直径20cm・2枚分）</h4>
           <ul class="ing">
-            <li>強力粉<b>200g</b></li>
-            <li>ドライイースト<b>小さじ1（3g）</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>ぬるま湯<b>130ml</b></li>
-            <li>オリーブオイル（生地用）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-zaatar">ザアタル</button>（市販品、またはブレンドページの配合）<b>大さじ3</b></li>
-            <li>オリーブオイル（ザアタル用）<b>大さじ3〜4</b></li>
-            <li>トマト、きゅうり、<button class="ing-link" type="button" data-open="mint">ミントの葉</button><b>適量（添え物）</b></li>
+            <li><span class="ing-name">強力粉</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name">ドライイースト</span><span class="ing-amount"><b>小さじ1（3g）</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">ぬるま湯</span><span class="ing-amount"><b>130ml</b></span></li>
+            <li><span class="ing-name">オリーブオイル（生地用）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-zaatar">ザアタル</button>（市販品、またはブレンドページの配合）</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">オリーブオイル（ザアタル用）</span><span class="ing-amount"><b>大さじ3〜4</b></span></li>
+            <li><span class="ing-name">トマト、きゅうり、<button class="ing-link" type="button" data-open="mint">ミントの葉</button></span><span class="ing-amount"><b>適量（添え物）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4021,26 +4025,26 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">パキスタンを代表する、牛すね肉の長時間煮込みです。肉と玉ねぎ、スパイスを炒めてから、弱火で2〜3時間ことこと煮込み、仕上げに小麦粉でとろみをつけるのが本場の定番手順。<br>味の要は「ニハリマサラ」と呼ばれる専用ブレンドで、その中心にいるのがヒハツ（ロングペッパー）。ブラックペッパーより甘く複雑で、長く続く辛さが、煮込みの奥行きを作ります。買ってもなかなか減らないヒハツを、主役級に遣える一品です。<br>手間はかかりませんが、時間だけはたっぷり要る料理。休みの日の、鍋に任せるごちそうです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>牛すね肉（煮込み用・大きめの塊）<b>600g</b></li>
-            <li>玉ねぎ<b>2個（薄切り）</b></li>
-            <li>油（またはギー）<b>大さじ4</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="longpepper">ロングペッパー</button>（ヒハツ・砕くか粉末）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1〜2（辛さは調整）</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="fennel">フェンネルパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1/2本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>3粒</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>1枚</b></li>
-            <li>水<b>800ml〜1L</b></li>
-            <li>塩<b>小さじ1〜（味を見て）</b></li>
-            <li>小麦粉<b>大さじ2（とろみ用・水大さじ3で溶く）</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（千切り）・<button class="ing-link" type="button" data-open="aotogarashi">青唐辛子</button>（輪切り）・レモン（くし切り）・<button class="ing-link" type="button" data-open="pakuchi">パクチーの葉</button><b>各適量（仕上げ用）</b></li>
+            <li><span class="ing-name">牛すね肉（煮込み用・大きめの塊）</span><span class="ing-amount"><b>600g</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>2個（薄切り）</b></span></li>
+            <li><span class="ing-name">油（またはギー）</span><span class="ing-amount"><b>大さじ4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="longpepper">ロングペッパー</button>（ヒハツ・砕くか粉末）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1〜2（辛さは調整）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="fennel">フェンネルパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1/2本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>3粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>1枚</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>800ml〜1L</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜（味を見て）</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>大さじ2（とろみ用・水大さじ3で溶く）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（千切り）・<button class="ing-link" type="button" data-open="aotogarashi">青唐辛子</button>（輪切り）・レモン（くし切り）・<button class="ing-link" type="button" data-open="pakuchi">パクチーの葉</button></span><span class="ing-amount"><b>各適量（仕上げ用）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4086,27 +4090,27 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ラムとホールスパイスで取っただし（ヤフニ）で、米を炊き込む「ヤフニ式」のラムプラオです。パキスタンから北インドにかけての、家庭の炊き込みごはんの定番。<br>ビリヤニとの違いは、作り方にあります。ビリヤニが「煮た肉と下茹でした米を層に重ねて蒸す」のに対し、プラオは「だしの中で米と具を一緒に炊き込む」一段階の料理。その分、色は全体が淡い茶色にそろい、味も穏やかで、だしの旨みが米の一粒一粒に行き渡ります。<br>ホールスパイスは粉にせず丸ごと使うので、香りは穏やかで上品。スパイス棚のホール組が総動員できる一品です。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>バスマティ米<b>300g（約2合分）</b></li>
-            <li>ラム肉（骨付き・煮込み用）<b>400g（大きめの塊）</b></li>
-            <li>玉ねぎ<b>1個（薄切り）</b></li>
-            <li>油（またはギー）<b>大さじ3</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>小さじ2</b></li>
-            <li>プレーンヨーグルト<b>大さじ3</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>5粒</b></li>
-            <li><button class="ing-link" type="button" data-open="blackcardamom">ブラックカルダモン</button><b>1粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>2枚</b></li>
-            <li><button class="ing-link" type="button" data-open="staranise">スターアニス</button><b>1個</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーシード</button>（軽く砕く）<b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（ホール）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="fennel">フェンネルシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="aotogarashi">青唐辛子</button><b>1〜2本（あれば）</b></li>
-            <li>水<b>約900ml（だし用＋炊き込みの調整）</b></li>
-            <li>塩<b>小さじ1.5〜（味を見て）</b></li>
-            <li>揚げ玉ねぎ・<button class="ing-link" type="button" data-open="pakuchi">パクチーの葉</button><b>各適量（仕上げ・あれば）</b></li>
+            <li><span class="ing-name">バスマティ米</span><span class="ing-amount"><b>300g（約2合分）</b></span></li>
+            <li><span class="ing-name">ラム肉（骨付き・煮込み用）</span><span class="ing-amount"><b>400g（大きめの塊）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（薄切り）</b></span></li>
+            <li><span class="ing-name">油（またはギー）</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">プレーンヨーグルト</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>5粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="blackcardamom">ブラックカルダモン</button></span><span class="ing-amount"><b>1粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="staranise">スターアニス</button></span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーシード</button>（軽く砕く）</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（ホール）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="fennel">フェンネルシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="aotogarashi">青唐辛子</button></span><span class="ing-amount"><b>1〜2本（あれば）</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>約900ml（だし用＋炊き込みの調整）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1.5〜（味を見て）</b></span></li>
+            <li><span class="ing-name">揚げ玉ねぎ・<button class="ing-link" type="button" data-open="pakuchi">パクチーの葉</button></span><span class="ing-amount"><b>各適量（仕上げ・あれば）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4144,23 +4148,23 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">スペインのバルでまず頼む一皿、パタタス・ブラバス。カリッと揚げたじゃがいもに、ピリッと辛いトマトソース（サルサ・ブラバ）と、にんにくのアイオリを二色がけするのが看板の姿です。<br>ソースの決め手は、樫の煙で燻したパプリカ「ピメントン」。甘口で土台の煙と甘みを作り、辛口（またはチリ）で辛さを足す二段構えが、この図鑑流です。<br>じゃがいもは揚げ焼き、またはオーブンでも作れます。</p>
           <h4>材料（2〜3人分）</h4>
           <ul class="ing">
-            <li>じゃがいも<b>3個（約450g）</b></li>
-            <li>オリーブオイル（揚げ焼き用）<b>大さじ4〜5</b></li>
-            <li>塩<b>適量</b></li>
-            <li>―― ブラバスソース ――<b></b></li>
-            <li>カットトマト缶<b>200g</b></li>
-            <li>玉ねぎ（みじん切り）<b>1/4個</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（みじん切り）<b>1片</b></li>
-            <li>オリーブオイル<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pimenton">ピメントン甘口</button>（ドゥルセ）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pimenton">ピメントン辛口</button>（ピカンテ）または<button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ1/4〜1/2</b></li>
-            <li>砂糖<b>ひとつまみ</b></li>
-            <li>酢（シェリー酒ビネガーがあれば）<b>小さじ1</b></li>
-            <li>塩<b>小さじ1/3〜</b></li>
-            <li>―― アイオリ風 ――<b></b></li>
-            <li>マヨネーズ<b>大さじ3</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>少々</b></li>
-            <li>レモン汁<b>小さじ1</b></li>
+            <li><span class="ing-name">じゃがいも</span><span class="ing-amount"><b>3個（約450g）</b></span></li>
+            <li><span class="ing-name">オリーブオイル（揚げ焼き用）</span><span class="ing-amount"><b>大さじ4〜5</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name">―― ブラバスソース ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">カットトマト缶</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name">玉ねぎ（みじん切り）</span><span class="ing-amount"><b>1/4個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（みじん切り）</span><span class="ing-amount"><b>1片</b></span></li>
+            <li><span class="ing-name">オリーブオイル</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pimenton">ピメントン甘口</button>（ドゥルセ）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pimenton">ピメントン辛口</button>（ピカンテ）または<button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ1/4〜1/2</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">酢（シェリー酒ビネガーがあれば）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/3〜</b></span></li>
+            <li><span class="ing-name">―― アイオリ風 ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">マヨネーズ</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>小さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4194,13 +4198,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">フランスのデザート界で「秘密兵器」と呼ばれるトンカビーンを主役にした、クレームブリュレです。すりおろしたトンカを温かいクリームに浸して香りを移すだけ、というのが基本の設計。<br>バニラ、杏仁、干し草が重なったような甘い香りが、パリッと割れるキャラメルの膜の下から立ちのぼります。<br>トンカは香りが非常に強いので、4個分で豆の1/2個が上限の目安。入れすぎないことが、このレシピの一番の約束です。</p>
           <h4>材料（ココット4個分）</h4>
           <ul class="ing">
-            <li>生クリーム<b>300ml</b></li>
-            <li>牛乳<b>100ml</b></li>
-            <li>卵黄<b>4個</b></li>
-            <li>砂糖<b>40g</b></li>
-            <li><button class="ing-link" type="button" data-open="tonka">トンカビーン</button>（すりおろし）<b>1/2個分</b></li>
-            <li><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button>（あれば）<b>少々</b></li>
-            <li>グラニュー糖（表面用）<b>各小さじ1</b></li>
+            <li><span class="ing-name">生クリーム</span><span class="ing-amount"><b>300ml</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>100ml</b></span></li>
+            <li><span class="ing-name">卵黄</span><span class="ing-amount"><b>4個</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>40g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="tonka">トンカビーン</button>（すりおろし）</span><span class="ing-amount"><b>1/2個分</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラエッセンス</button>（あれば）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">グラニュー糖（表面用）</span><span class="ing-amount"><b>各小さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4238,21 +4242,21 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">アメリカ・ルイジアナ州を代表する、具だくさんの煮込みスープです。決め手は2つ。小麦粉と油をチョコレート色まで炒めた「ダークルウ」の香ばしさと、玉ねぎ・ピーマン・セロリの「ホーリー・トリニティ（聖なる三位一体）」と呼ばれる野菜の土台。<br>そこへケイジャンスパイス（ブレンドのページ参照）とオクラのとろみが重なって、深くて濃い、ごはんが止まらない味になります。ルウ作りだけは手を止めず、鍋のそばで付き合ってあげてください。</p>
           <h4>材料（3〜4人分）</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>300g（一口大）</b></li>
-            <li>スモークソーセージ（アンドゥイユ風）<b>200g（1cmの輪切り）</b></li>
-            <li>オクラ<b>8本（1cmの輪切り）</b></li>
-            <li>玉ねぎ<b>1個（粗みじん切り）</b></li>
-            <li>ピーマン<b>2個（1cm角）</b></li>
-            <li>セロリ<b>1本（1cm幅）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>2片（みじん切り）</b></li>
-            <li>小麦粉<b>大さじ4</b></li>
-            <li>サラダ油<b>大さじ4</b></li>
-            <li>鶏ガラスープ（または水）<b>800ml</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-cajun">ケイジャンスパイス</button><b>大さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>1枚</b></li>
-            <li>塩<b>小さじ1/2〜</b></li>
-            <li>温かいごはん<b>人数分</b></li>
-            <li>青ねぎ（小口切り）<b>適量</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>300g（一口大）</b></span></li>
+            <li><span class="ing-name">スモークソーセージ（アンドゥイユ風）</span><span class="ing-amount"><b>200g（1cmの輪切り）</b></span></li>
+            <li><span class="ing-name">オクラ</span><span class="ing-amount"><b>8本（1cmの輪切り）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（粗みじん切り）</b></span></li>
+            <li><span class="ing-name">ピーマン</span><span class="ing-amount"><b>2個（1cm角）</b></span></li>
+            <li><span class="ing-name">セロリ</span><span class="ing-amount"><b>1本（1cm幅）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>2片（みじん切り）</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>大さじ4</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ4</b></span></li>
+            <li><span class="ing-name">鶏ガラスープ（または水）</span><span class="ing-amount"><b>800ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-cajun">ケイジャンスパイス</button></span><span class="ing-amount"><b>大さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>1枚</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2〜</b></span></li>
+            <li><span class="ing-name">温かいごはん</span><span class="ing-amount"><b>人数分</b></span></li>
+            <li><span class="ing-name">青ねぎ（小口切り）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4290,21 +4294,21 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ガンボの相方、ルイジアナの炊き込みごはんです。肉と野菜を炒めた鍋に生米とスープを入れて、そのまま炊き上げるワンポット料理。<br>ケイジャンスパイス（ブレンドのページ参照）の香りと、鍋底にうっすらできるおこげの香ばしさが主役です。パエリアの遠い親戚のような成り立ちで、「みんなで鍋を囲む料理」として愛されてきました。炊いている間は蓋を開けないのが約束です。</p>
           <h4>材料（3〜4人分）</h4>
           <ul class="ing">
-            <li>米<b>2合（洗ってざるに上げる）</b></li>
-            <li>鶏もも肉<b>200g（一口大）</b></li>
-            <li>スモークソーセージ<b>150g（1cmの輪切り）</b></li>
-            <li>エビ<b>8尾（殻と背ワタを取る）</b></li>
-            <li>玉ねぎ<b>1個（粗みじん切り）</b></li>
-            <li>ピーマン<b>1個（1cm角）</b></li>
-            <li>セロリ<b>1/2本（1cm幅）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>2片（みじん切り）</b></li>
-            <li>カットトマト缶<b>200g</b></li>
-            <li>鶏ガラスープ<b>400ml</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-cajun">ケイジャンスパイス</button><b>大さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>1枚</b></li>
-            <li>サラダ油<b>大さじ1</b></li>
-            <li>塩<b>小さじ1/2〜</b></li>
-            <li>青ねぎ（小口切り）<b>適量</b></li>
+            <li><span class="ing-name">米</span><span class="ing-amount"><b>2合（洗ってざるに上げる）</b></span></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>200g（一口大）</b></span></li>
+            <li><span class="ing-name">スモークソーセージ</span><span class="ing-amount"><b>150g（1cmの輪切り）</b></span></li>
+            <li><span class="ing-name">エビ</span><span class="ing-amount"><b>8尾（殻と背ワタを取る）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（粗みじん切り）</b></span></li>
+            <li><span class="ing-name">ピーマン</span><span class="ing-amount"><b>1個（1cm角）</b></span></li>
+            <li><span class="ing-name">セロリ</span><span class="ing-amount"><b>1/2本（1cm幅）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>2片（みじん切り）</b></span></li>
+            <li><span class="ing-name">カットトマト缶</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name">鶏ガラスープ</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-cajun">ケイジャンスパイス</button></span><span class="ing-amount"><b>大さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>1枚</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2〜</b></span></li>
+            <li><span class="ing-name">青ねぎ（小口切り）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4343,24 +4347,24 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">中東の街角の味、ひよこ豆のスパイスコロッケです。外はカリッと、中はハーブで鮮やかな緑。クミンとコリアンダーの「中東の黄金コンビ」が香りの主役です。<br>一番の約束は、豆は「水で戻した生の乾燥豆」を使うこと。缶詰や茹でた豆だと水分が多すぎて、揚げている途中で崩れてしまいます。<br>相方は、白ごまペースト「タヒーナ」をレモンで伸ばしたソース。香ばしい揚げ物に、酸味のある白いソースがよく合います。</p>
           <h4>材料（約12個分）</h4>
           <ul class="ing">
-            <li>乾燥ひよこ豆<b>200g</b></li>
-            <li>玉ねぎ<b>1/2個（粗く切る）</b></li>
-            <li><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>と<button class="ing-link" type="button" data-open="parsley">パセリ</button>（合わせて）<b>1カップ分（粗く刻む）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>2片</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ1と1/2</b></li>
-            <li>塩<b>小さじ1</b></li>
-            <li>重曹<b>小さじ1/2</b></li>
-            <li>小麦粉<b>大さじ1〜2（つなぎ）</b></li>
-            <li>揚げ油<b>適量</b></li>
-            <li>―― タヒーナソース ――<b></b></li>
-            <li>白練りごま（タヒニ）<b>大さじ4</b></li>
-            <li>レモン汁<b>大さじ1と1/2</b></li>
-            <li>水<b>大さじ3〜4</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>少々</b></li>
-            <li>塩<b>小さじ1/4</b></li>
-            <li>―― 添えもの ――<b></b></li>
-            <li>ピタパン、トマト、きゅうり、レタス<b>適量</b></li>
+            <li><span class="ing-name">乾燥ひよこ豆</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/2個（粗く切る）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pakuchi">パクチー</button>と<button class="ing-link" type="button" data-open="parsley">パセリ</button>（合わせて）</span><span class="ing-amount"><b>1カップ分（粗く刻む）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>2片</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ1と1/2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">重曹</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>大さじ1〜2（つなぎ）</b></span></li>
+            <li><span class="ing-name">揚げ油</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name">―― タヒーナソース ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">白練りごま（タヒニ）</span><span class="ing-amount"><b>大さじ4</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1と1/2</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>大さじ3〜4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name">―― 添えもの ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">ピタパン、トマト、きゅうり、レタス</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4401,26 +4405,26 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">インドネシア・スマトラ島のミナンカバウの人びとが生んだ、牛肉のココナッツ煮込みです。「世界の美味しい料理ランキング」で何度も首位に立った、押しも押されもしない王様級の一品。<br>作り方はシンプルで、スパイスペーストとココナッツミルクで肉を煮て、ただひたすら煮詰めるだけ。水分が飛んで油がにじみ、ペーストが肉にからみついて色が深い茶色に変わる——その「煮詰めの境地」がルンダンの本体です。<br>時間はかかりますが、手間はほとんど鍋任せ。休みの日のごちそうにどうぞ。</p>
           <h4>材料（3〜4人分）</h4>
           <ul class="ing">
-            <li>牛もも肉（煮込み用・塊）<b>600g（4cm角）</b></li>
-            <li>ココナッツミルク<b>400ml</b></li>
-            <li>水<b>200ml</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button><b>2本（白い部分を叩いて結ぶ）</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button><b>4枚</b></li>
-            <li>ココナッツロング（またはフレーク）<b>大さじ3</b></li>
-            <li><button class="ing-link" type="button" data-open="tamarind">タマリンドペースト</button>（あれば）<b>小さじ1</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>塩<b>小さじ1〜</b></li>
-            <li>―― スパイスペースト ――<b></b></li>
-            <li>玉ねぎ<b>1個（粗く切る）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>4片</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button><b>20g</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）<b>20g</b></li>
-            <li>生の<button class="ing-link" type="button" data-open="chili">赤唐辛子</button>（乾燥なら戻す）<b>3〜5本</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button>（白い部分・小口切り）<b>1本分</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/2</b></li>
+            <li><span class="ing-name">牛もも肉（煮込み用・塊）</span><span class="ing-amount"><b>600g（4cm角）</b></span></li>
+            <li><span class="ing-name">ココナッツミルク</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button></span><span class="ing-amount"><b>2本（白い部分を叩いて結ぶ）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button></span><span class="ing-amount"><b>4枚</b></span></li>
+            <li><span class="ing-name">ココナッツロング（またはフレーク）</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="tamarind">タマリンドペースト</button>（あれば）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜</b></span></li>
+            <li><span class="ing-name">―― スパイスペースト ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（粗く切る）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>4片</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button></span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）</span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name">生の<button class="ing-link" type="button" data-open="chili">赤唐辛子</button>（乾燥なら戻す）</span><span class="ing-amount"><b>3〜5本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button>（白い部分・小口切り）</span><span class="ing-amount"><b>1本分</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4457,17 +4461,17 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">インドの屋台おやつ「チャート」の果物版です。甘いはずの果物に、チャットマサラ（ブレンドのページ参照）の酸味と塩気、クミンの香ばしさ、チリのキレを重ねるのが現地流。<br>デザートではなく、塩気のきいた軽食として食べるのがポイントです。黒塩（カラナマック）のほのかな硫黄の香りが「クセになる味」の正体で、なければ普通の塩でも作れます。</p>
           <h4>材料（2〜3人分）</h4>
           <ul class="ing">
-            <li>りんご<b>1個</b></li>
-            <li>バナナ<b>1本</b></li>
-            <li>オレンジ<b>1個</b></li>
-            <li>ぶどう<b>10粒ほど</b></li>
-            <li>ザクロの実（あれば）<b>大さじ3</b></li>
-            <li><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-chaat">チャットマサラ</button><b>小さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button>（乾煎りしたもの）<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ〜小さじ1/4</b></li>
-            <li>黒塩（カラナマック、なければ塩）<b>小さじ1/4</b></li>
-            <li>レモン汁<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="mint">ミントの葉</button><b>適量</b></li>
+            <li><span class="ing-name">りんご</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">バナナ</span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name">オレンジ</span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">ぶどう</span><span class="ing-amount"><b>10粒ほど</b></span></li>
+            <li><span class="ing-name">ザクロの実（あれば）</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-jump-page="blend" data-jump-target="blend-chaat">チャットマサラ</button></span><span class="ing-amount"><b>小さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button>（乾煎りしたもの）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ〜小さじ1/4</b></span></li>
+            <li><span class="ing-name">黒塩（カラナマック、なければ塩）</span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mint">ミントの葉</button></span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4500,13 +4504,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">アジョワンを生地に練り込んだ、インドの層状フラットブレッドです。タイムに似た清涼感とほのかな苦みを持つアジョワンは、小麦と油との相性が抜群で、焼きたての香ばしさの中でしっかり主役を張ります。<br>「買ったものの使い切れない」という声の多いスパイスなので、あえてアジョワンありきの設計にしました。層の作り方は、渦巻きに巻いてから伸ばす現地のやり方です。</p>
           <h4>材料（4枚分）</h4>
           <ul class="ing">
-            <li>全粒粉（アタ。なければ強力粉と薄力粉を半々）<b>200g</b></li>
-            <li><button class="ing-link" type="button" data-open="ajwain">アジョワン</button><b>小さじ1と1/2</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>ぬるま湯<b>約120ml</b></li>
-            <li>ギー（なければ太白ごま油やバター）<b>大さじ2（生地用）＋焼き用適量</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリフレーク</button>（お好みで）<b>少々</b></li>
-            <li>プレーンヨーグルト（添え用）<b>適量</b></li>
+            <li><span class="ing-name">全粒粉（アタ。なければ強力粉と薄力粉を半々）</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ajwain">アジョワン</button></span><span class="ing-amount"><b>小さじ1と1/2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">ぬるま湯</span><span class="ing-amount"><b>約120ml</b></span></li>
+            <li><span class="ing-name">ギー（なければ太白ごま油やバター）</span><span class="ing-amount"><b>大さじ2（生地用）＋焼き用適量</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリフレーク</button>（お好みで）</span><span class="ing-amount"><b>少々</b></span></li>
+            <li><span class="ing-name">プレーンヨーグルト（添え用）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4539,17 +4543,17 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">レモンの爽やかさとポピーシードのプチプチ食感が主役の、パウンド型で焼くケーキです。ポピーシードは少量だと「何か足りない」まま余りがちなスパイスですが、ケーキなら大さじ2を一度に使えます。<br>仕上げのレモンアイシングが甘酸っぱさの輪郭を作るので、紅茶のお供にぴったり。型で焼くタイプなので、成形いらずで失敗が少ないのも家庭向きです。</p>
           <h4>材料（パウンド型1台分）</h4>
           <ul class="ing">
-            <li>無塩バター<b>100g（室温に戻す）</b></li>
-            <li>砂糖<b>90g</b></li>
-            <li>卵<b>2個（室温に戻す）</b></li>
-            <li>薄力粉<b>150g</b></li>
-            <li>ベーキングパウダー<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="poppyseed">ポピーシード</button>（ブルータイプ）<b>大さじ2</b></li>
-            <li>レモンの皮のすりおろし<b>1個分</b></li>
-            <li>レモン汁<b>大さじ1</b></li>
-            <li>牛乳<b>大さじ2</b></li>
-            <li>粉砂糖（アイシング用）<b>50g</b></li>
-            <li>レモン汁（アイシング用）<b>大さじ1ほど</b></li>
+            <li><span class="ing-name">無塩バター</span><span class="ing-amount"><b>100g（室温に戻す）</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>90g</b></span></li>
+            <li><span class="ing-name">卵</span><span class="ing-amount"><b>2個（室温に戻す）</b></span></li>
+            <li><span class="ing-name">薄力粉</span><span class="ing-amount"><b>150g</b></span></li>
+            <li><span class="ing-name">ベーキングパウダー</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="poppyseed">ポピーシード</button>（ブルータイプ）</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">レモンの皮のすりおろし</span><span class="ing-amount"><b>1個分</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">粉砂糖（アイシング用）</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">レモン汁（アイシング用）</span><span class="ing-amount"><b>大さじ1ほど</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4583,17 +4587,17 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ギリシャの復活祭（パスハ）に欠かせない、三つ編みの祝いパンです。香りの署名は2つ。ヒオス島の樹脂マスティック（No.77）の清涼な香りと、マハレブ（No.64）——桜の種の核の中身を挽いたもので、杏仁のような甘い香りがします。<br>どちらも少量で全体の格が決まるタイプのスパイスで、本場でも「入れすぎない」のが作法。糸を引くような柔らかい生地と、編み目の見た目がごちそうです。</p>
           <h4>材料（大1本分）</h4>
           <ul class="ing">
-            <li>強力粉<b>400g</b></li>
-            <li>砂糖<b>70g</b></li>
-            <li>ドライイースト<b>小さじ2</b></li>
-            <li>牛乳<b>150ml</b></li>
-            <li>無塩バター<b>50g</b></li>
-            <li>卵<b>2個＋塗り用1個</b></li>
-            <li><button class="ing-link" type="button" data-open="mastic">マスティック</button>（粉末）<b>小さじ1/4</b></li>
-            <li><button class="ing-link" type="button" data-open="mahleb">マハレブ</button>（粉末）<b>小さじ1</b></li>
-            <li>オレンジの皮のすりおろし<b>1個分</b></li>
-            <li>塩<b>ひとつまみ</b></li>
-            <li>スライスアーモンド<b>適量</b></li>
+            <li><span class="ing-name">強力粉</span><span class="ing-amount"><b>400g</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>70g</b></span></li>
+            <li><span class="ing-name">ドライイースト</span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>150ml</b></span></li>
+            <li><span class="ing-name">無塩バター</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">卵</span><span class="ing-amount"><b>2個＋塗り用1個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mastic">マスティック</button>（粉末）</span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mahleb">マハレブ</button>（粉末）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">オレンジの皮のすりおろし</span><span class="ing-amount"><b>1個分</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">スライスアーモンド</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4627,12 +4631,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">トルコのケバブ屋では主役級の脇役、スマックで和えた玉ねぎのサラダです。薄切りの紫玉ねぎを塩もみして辛みを抜き、スマックの深紅の粉をたっぷりまとわせるだけ。<br>レモンとは違う、乾いたフルーティーな酸味が、脂のある肉料理の口をリセットしてくれます。スマックの瓶がなかなか減らない、という人への使い切りレシピでもあります。</p>
           <h4>材料（2〜3人分）</h4>
           <ul class="ing">
-            <li>紫玉ねぎ（なければ普通の玉ねぎ）<b>2個</b></li>
-            <li>塩<b>小さじ1/2（塩もみ用）</b></li>
-            <li><button class="ing-link" type="button" data-open="sumac">スマック</button><b>大さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="parsley">イタリアンパセリ</button><b>1/2束（粗く刻む）</b></li>
-            <li>オリーブオイル<b>大さじ1</b></li>
-            <li>レモン汁<b>大さじ1</b></li>
+            <li><span class="ing-name">紫玉ねぎ（なければ普通の玉ねぎ）</span><span class="ing-amount"><b>2個</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2（塩もみ用）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="sumac">スマック</button></span><span class="ing-amount"><b>大さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="parsley">イタリアンパセリ</button></span><span class="ing-amount"><b>1/2束（粗く刻む）</b></span></li>
+            <li><span class="ing-name">オリーブオイル</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">レモン汁</span><span class="ing-amount"><b>大さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4674,26 +4678,26 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">西インド・ゴアを代表する、豚肉のお酢煮込みカレーです。ポルトガルの食文化がインドに根づいた一品で、名前は「ビネガーとにんにくのマリネ」に由来するともいわれます。<br>ビンダルーでよくある失敗が、「酸っぱいだけで深みがない」こと。原因はたいてい、お酢を仕上げに後入れしていることと、漬け込みと炒めが足りないことです。このレシピはその逆を行きます。お酢はマリネと煮込みの最初から使い、玉ねぎはしっかり色づけ、スパイスは油で開かせ、シナモンやクローブの温かみで土台を作る。守るのはこの3点だけです。</p>
           <h4>材料</h4>
           <ul class="ing">
-            <li>豚肩ロース肉（ブロック）<b>500g（大きめに切る）</b></li>
-            <li>玉ねぎ<b>2個（薄切り）</b></li>
-            <li>油<b>大さじ3</b></li>
-            <li>お酢（ワインビネガー）<b>大さじ5（マリネに大さじ4、煮込みに大さじ1）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ2（辛さは調整）</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（粗挽き）<b>小さじ1/2</b></li>
-            <li>塩<b>小さじ1（マリネ用）</b></li>
-            <li>砂糖<b>小さじ1（マリネ用）＋小さじ1〜2（仕上げの調整用）</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">マスタードシード</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>4粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>3粒</b></li>
-            <li>水<b>200ml</b></li>
-            <li>じゃがいも<b>2個（あれば・大きめに切る）</b></li>
+            <li><span class="ing-name">豚肩ロース肉（ブロック）</span><span class="ing-amount"><b>500g（大きめに切る）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>2個（薄切り）</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">お酢（ワインビネガー）</span><span class="ing-amount"><b>大さじ5（マリネに大さじ4、煮込みに大さじ1）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button>（すりおろし）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ2（辛さは調整）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（粗挽き）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1（マリネ用）</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1（マリネ用）＋小さじ1〜2（仕上げの調整用）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">マスタードシード</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>4粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>3粒</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">じゃがいも</span><span class="ing-amount"><b>2個（あれば・大きめに切る）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4734,20 +4738,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ホールスパイスを砕かず、粉スパイスだけで作るチャイです。最初に「作り置きミックス粉」を瓶に仕込んでおけば、あとは紅茶と牛乳に小さじ1を溶かすだけ。<br>ホールを煮出す「おうちスパイスチャイ」に比べると香りは穏やかですが、その分、思い立った日にすぐ作れて、粉のざらつきも茶こしで漉げば気になりません。ミルクティーが好きな人の、平日仕様のチャイです。</p>
           <h4>材料（作り置きミックス粉）</h4>
           <ul class="ing">
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ4</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button><b>小さじ3</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（パウダー）<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（パウダー）<b>少々</b></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ4</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button></span><span class="ing-amount"><b>小さじ3</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button>（パウダー）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（パウダー）</span><span class="ing-amount"><b>少々</b></span></li>
           </ul>
           <h4>材料（1杯分）</h4>
           <ul class="ing">
-            <li>水<b>100ml</b></li>
-            <li>紅茶ティーバッグ<b>1つ</b></li>
-            <li>牛乳<b>150ml</b></li>
-            <li>作り置きミックス粉（上記）<b>小さじ1</b></li>
-            <li>砂糖<b>小さじ2</b></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>100ml</b></span></li>
+            <li><span class="ing-name">紅茶ティーバッグ</span><span class="ing-amount"><b>1つ</b></span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>150ml</b></span></li>
+            <li><span class="ing-name">作り置きミックス粉（上記）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4784,16 +4788,16 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">温かみのあるスパイスと柑橘を黒糖で煮出して作る、手作りコーラの素です。コーラの「あの味」の正体は、実はシナモンやクローブ、柑橘の皮とバニラの重なり。市販のコーラとは別物の、香りが主役のシロップができあがります。<br>材料はスーパーでそろう顔ぶれだけ。コーラナッツは歴史的なコーラ飲料にも使われてきた材料。ジュニパーベリーは香りに奥行きを出すためのアレンジです。どちらも『あれば』の材料なので、気軽に作れます。できあがったシロップは割り方ひとつで3通りに楽しめます。</p>
           <h4>材料（シロップ約300〜400ml分）</h4>
           <ul class="ing">
-            <li>水<b>400ml</b></li>
-            <li>黒糖（なければ きび砂糖）<b>200g</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>2本</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>6粒</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモン</button><b>6粒（軽く割る）</b></li>
-            <li><button class="ing-link" type="button" data-open="staranise">スターアニス</button><b>1個</b></li>
-            <li>レモン<b>1個（皮はむいて使い、果汁は大さじ2ほど）</b></li>
-            <li><button class="ing-link" type="button" data-open="vanilla">バニラビーンズ</button><b>1/2本（なければバニラエッセンス小さじ1/2でも可）</b></li>
-            <li><button class="ing-link" type="button" data-open="juniper">ジュニパーベリー</button><b>小さじ1（あれば・軽く潰す）</b></li>
-            <li>コーラナッツ<b>小さじ1（あれば・粉末）</b></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name">黒糖（なければ きび砂糖）</span><span class="ing-amount"><b>200g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>2本</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>6粒</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモン</button></span><span class="ing-amount"><b>6粒（軽く割る）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="staranise">スターアニス</button></span><span class="ing-amount"><b>1個</b></span></li>
+            <li><span class="ing-name">レモン</span><span class="ing-amount"><b>1個（皮はむいて使い、果汁は大さじ2ほど）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラビーンズ</button></span><span class="ing-amount"><b>1/2本（なければバニラエッセンス小さじ1/2でも可）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="juniper">ジュニパーベリー</button></span><span class="ing-amount"><b>小さじ1（あれば・軽く潰す）</b></span></li>
+            <li><span class="ing-name">コーラナッツ</span><span class="ing-amount"><b>小さじ1（あれば・粉末）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4836,20 +4840,20 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ジンジャーを主役に、シナモン、クローブ、ナツメグの温かみ系を重ねた、冬の王道の型抜きクッキーです。香りの組み立ては、冬のスパイス特集「ジンジャーブレッドの香りの解剖」と同じ4役（ジンジャー4：シナモン3：クローブ1：ナツメグ1）。深みは黒糖とはちみつが担当します。<br>人型や星型に抜いて、白いアイシングで顔や輪郭を描くまでがこのクッキーの楽しさ。型抜きで失敗しやすいのは「生地がゆるい」「厚さがばらばら」「焼きすぎ」の3つなので、このレシピは冷やす工程と厚さの目安を少し丁寧に書いてあります。</p>
           <h4>材料（約20枚分・7cm型の目安）</h4>
           <ul class="ing">
-            <li>薄力粉<b>300g</b></li>
-            <li>重曹（ベーキングソーダ）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1と1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（パウダー）<b>小さじ1/2</b></li>
-            <li>塩<b>ひとつまみ</b></li>
-            <li>無塩バター<b>100g（室温に戻す）</b></li>
-            <li>黒糖（粉末タイプ）<b>80g</b></li>
-            <li>卵<b>1個（室温に戻す）</b></li>
-            <li>はちみつ<b>大さじ3</b></li>
-            <li>薄力粉（打ち粉用）<b>適量</b></li>
-            <li>粉砂糖（アイシング用）<b>50g</b></li>
-            <li>水またはレモン汁（アイシング用）<b>小さじ2ほど</b></li>
+            <li><span class="ing-name">薄力粉</span><span class="ing-amount"><b>300g</b></span></li>
+            <li><span class="ing-name">重曹（ベーキングソーダ）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">ジンジャーパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1と1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button>（パウダー）</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">無塩バター</span><span class="ing-amount"><b>100g（室温に戻す）</b></span></li>
+            <li><span class="ing-name">黒糖（粉末タイプ）</span><span class="ing-amount"><b>80g</b></span></li>
+            <li><span class="ing-name">卵</span><span class="ing-amount"><b>1個（室温に戻す）</b></span></li>
+            <li><span class="ing-name">はちみつ</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">薄力粉（打ち粉用）</span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name">粉砂糖（アイシング用）</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">水またはレモン汁（アイシング用）</span><span class="ing-amount"><b>小さじ2ほど</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4894,31 +4898,31 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">メキシコ・プエブラ発祥の、鶏肉に濃いチョコレート色のソースをかけた主菜です。モレは「ソース」という意味の言葉で、プエブラのモレはお祝いの席のごちそうとして知られています。<br>先に誤解をほどいておくと、これは甘いチョコソースの料理ではありません。チョコレート（カカオ）の担当は甘さではなく、コクと苦み。唐辛子が作る深い色を、さらに落ち着かせる手伝いをします。主役はむしろ、唐辛子の辛さと香り、シナモンとクローブの温かみ、炒ったナッツとゴマの香ばしさが重なったソースそのものです。チョコの甘さはほとんど感じず、辛さとコクがごはんを呼ぶ味に仕上がります。</p>
           <h4>材料（鶏肉とゆで汁）</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>600g（大きめに切る。骨つきでも可）</b></li>
-            <li>水<b>800ml</b></li>
-            <li>玉ねぎ<b>1/4個</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>1かけ</b></li>
-            <li>塩<b>小さじ1</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>600g（大きめに切る。骨つきでも可）</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>800ml</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/4個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>1かけ</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1</b></span></li>
           </ul>
           <h4>材料（モレソース）</h4>
           <ul class="ing">
-            <li>玉ねぎ<b>1個（粗みじん切り）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>2かけ</b></li>
-            <li>トマト<b>1個（またはホールトマト缶100g）</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">乾燥唐辛子</button>（アンチョ、グアヒージョなど甘みのある種類）<b>4〜5本</b></li>
-            <li>油<b>大さじ3</b></li>
-            <li>アーモンド（またはピーナッツ、カシューナッツ）<b>30g</b></li>
-            <li><button class="ing-link" type="button" data-open="goma">白ごま</button><b>大さじ2＋仕上げ用少々</b></li>
-            <li>板チョコレート（カカオ70%目安）<b>30g</b>、または無糖カカオパウダー<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="clove">クローブ</button><b>3粒（またはパウダー小さじ1/4）</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button><b>小さじ1/4</b></li>
-            <li>鶏のゆで汁（手順1のもの）<b>400ml</b></li>
-            <li>塩<b>小さじ1（目安）</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>温かいごはん<b>人数分</b></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（粗みじん切り）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>2かけ</b></span></li>
+            <li><span class="ing-name">トマト</span><span class="ing-amount"><b>1個（またはホールトマト缶100g）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">乾燥唐辛子</button>（アンチョ、グアヒージョなど甘みのある種類）</span><span class="ing-amount"><b>4〜5本</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">アーモンド（またはピーナッツ、カシューナッツ）</span><span class="ing-amount"><b>30g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="goma">白ごま</button></span><span class="ing-amount"><b>大さじ2＋仕上げ用少々</b></span></li>
+            <li><span class="ing-name">板チョコレート（カカオ70%目安）</span><span class="ing-amount"><b>30g</b>、または無糖カカオパウダー<b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="clove">クローブ</button></span><span class="ing-amount"><b>3粒（またはパウダー小さじ1/4）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">ブラックペッパー</button></span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name">鶏のゆで汁（手順1のもの）</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1（目安）</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">温かいごはん</span><span class="ing-amount"><b>人数分</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4958,12 +4962,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">市販のバニラアイスを土台に、シナモンとカルダモンを効かせたアイスです。作り方は、アイスを少し柔らかくしてスパイスを混ぜ、冷凍庫で固め直すだけ。焼く工程も、卵や生クリームを別に用意する工程もありません。<br>面白いのは、冷たいのに香りは「温かい」ところです。シナモンの甘い温かみと、カルダモンの華やかな清涼感が、バニラのミルクの甘さの上に重なって、ひと口ごとに冬の飲み物のような香りが広がります。主役はあくまでスパイスで、バニラアイスはその香りを受け止める土台、という組み立てです。</p>
           <h4>材料（2〜3人分）</h4>
           <ul class="ing">
-            <li>バニラアイスクリーム<b>200ml（カップ1個分）</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button><b>小さじ1/4</b></li>
-            <li>砂糖<b>小さじ1（アイスの甘さによってはなしでも可）</b></li>
-            <li>塩<b>ひとつまみ</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button><b>1本（仕上げの飾り用・あれば）</b></li>
+            <li><span class="ing-name">バニラアイスクリーム</span><span class="ing-amount"><b>200ml（カップ1個分）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cardamom">カルダモンパウダー</button></span><span class="ing-amount"><b>小さじ1/4</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1（アイスの甘さによってはなしでも可）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンスティック</button></span><span class="ing-amount"><b>1本（仕上げの飾り用・あれば）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -4997,15 +5001,15 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">スイカに唐辛子と塩をふり、ライムをぎゅっと絞って食べる、メキシコの屋台や市場でおなじみの食べ方です。甘いはずの果物に、辛い、酸っぱい、しょっぱいを重ねるのが現地流。ひと口の中で甘い×辛い×酸っぱい×塩味が同時に弾けて、甘さそのものも塩と酸で輪郭がくっきり立ちます。<br>この組み合わせの主役は「タヒン（Tajín）」と呼ばれる、市販のチリライム塩シーズニングです。乾燥唐辛子と塩に、干したライムの酸味を合わせた赤い粉で、メキシコでは果物や野菜にかける定番として親しまれています。名前は、メキシコ・ベラクルス州にある古代都市の遺跡「エル・タヒン」にちなむとされます。このレシピは、そのタヒンの味を唐辛子粉とライムと塩で組み立てる「タヒン風」の配合にしたもの。市販品が手元になくても、家にあるものでそのまま作れます。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>スイカ<b>1/8個（正味400g目安）</b></li>
-            <li>ライム<b>1個（なければレモン1/2個でも可）</b></li>
-            <li><button class="ing-link" type="button" data-open="mint">ミントの葉</button>（仕上げ用・あれば）<b>適量</b></li>
+            <li><span class="ing-name">スイカ</span><span class="ing-amount"><b>1/8個（正味400g目安）</b></span></li>
+            <li><span class="ing-name">ライム</span><span class="ing-amount"><b>1個（なければレモン1/2個でも可）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mint">ミントの葉</button>（仕上げ用・あれば）</span><span class="ing-amount"><b>適量</b></span></li>
           </ul>
           <h4>材料（タヒン風ミックス）</h4>
           <ul class="ing">
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>小さじ2</b></li>
-            <li>塩<b>小さじ1</b></li>
-            <li>ライム果汁（上のライムから）<b>大さじ1</b></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">ライム果汁（上のライムから）</span><span class="ing-amount"><b>大さじ1</b></span></li>
           </ul>
           <p class="intro">タヒン風ミックスの配合の目安は、チリパウダー2：塩1。ここにライム果汁大さじ1の酸味が加わって、市販のタヒンの「辛い・しょっぱい・酸っぱい」の骨格になります。辛さはチリの量で調整してください。本場寄りの香りにしたい場合は、チリパウダーの半量を一味唐辛子に替えると辛さのキレが増します。</p>
           <h4>作り方</h4>
@@ -5042,11 +5046,11 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ポップコーンは、味変の実験場として最高のおやつです。土台は塩と油のシンプルな一皿。そこにスパイスをひとつ差し替えるだけで、香りの方向ががらりと変わります。<br>作り方の骨格はひとつだけです。実を弾けさせて、熱いうちに油分と一緒にスパイスを絡める。冷めてからふると粉がつきにくく、底に落ちやすくなるので、弾けたての熱いうちに絡めるのがコツです。あとは下のバリエーションから、その日の気分の主役スパイスを選ぶだけです。</p>
           <h4>材料（基本のポップコーン・2人分）</h4>
           <ul class="ing">
-            <li>ポップコーンの実（乾燥とうもろこし）<b>50g</b></li>
-            <li>サラダ油<b>大さじ2</b></li>
-            <li>バター<b>10g（仕上げ用・あれば）</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li>好みのスパイス（下のバリエーションから1種）<b>小さじ1〜2</b></li>
+            <li><span class="ing-name">ポップコーンの実（乾燥とうもろこし）</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>10g（仕上げ用・あれば）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">好みのスパイス（下のバリエーションから1種）</span><span class="ing-amount"><b>小さじ1〜2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5092,21 +5096,21 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ジャマイカの代表料理で、オールスパイスが主役の一品です。スパイスをペースト状にして鶏肉にすり込み、漬けてから焼くのが「ジャーク」の作り方。<br>オールスパイスパウダーは大さじ1としっかり使うので、「買ったけれど使い切れない」という瓶の使い切りにも向いています。温かい複合香に、タイムの爽やかさと唐辛子の辛みが重なります。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>鶏もも肉（骨つき）<b>2枚（約500g）</b></li>
-            <li><button class="ing-link" type="button" data-open="allspice">オールスパイスパウダー</button>（ジャークシーズニングの主役）<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="thyme">タイム</button>（乾燥）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">しょうが</button>（すりおろし）<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）<b>小さじ1</b></li>
-            <li>長ねぎの青い部分（みじん切り。または玉ねぎ）<b>適量（玉ねぎなら1/4個）</b></li>
-            <li>しょうゆ<b>大さじ1</b></li>
-            <li>ライム果汁（またはレモン果汁）<b>大さじ1</b></li>
-            <li>黒砂糖（または砂糖）<b>大さじ1</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="pepper">黒胡椒</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button><b>ひとつまみ</b></li>
-            <li><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button><b>ひとつまみ</b></li>
-            <li>サラダ油<b>大さじ1</b></li>
-            <li>ハバネロ（みじん切り・辛み用）<b>1/2〜1個</b></li>
+            <li><span class="ing-name">鶏もも肉（骨つき）</span><span class="ing-amount"><b>2枚（約500g）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="allspice">オールスパイスパウダー</button>（ジャークシーズニングの主役）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="thyme">タイム</button>（乾燥）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">しょうが</button>（すりおろし）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button>（すりおろし）</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">長ねぎの青い部分（みじん切り。または玉ねぎ）</span><span class="ing-amount"><b>適量（玉ねぎなら1/4個）</b></span></li>
+            <li><span class="ing-name">しょうゆ</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">ライム果汁（またはレモン果汁）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">黒砂糖（または砂糖）</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="pepper">黒胡椒</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモンパウダー</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="nutmeg">ナツメグ</button></span><span class="ing-amount"><b>ひとつまみ</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">ハバネロ（みじん切り・辛み用）</span><span class="ing-amount"><b>1/2〜1個</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5147,26 +5151,26 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">インドネシア・ジャワの家庭料理で、鶏肉をココナッツミルクで煮た「白いカレー」です。断食明けの祝祭（レバラン）には、圧縮したごはんの餅「クトゥパッ」と一緒に並ぶ、お祝いの席の顔。<br>主役はガランガルとレモングラス。すりつぶした香りのペーストを油でじっくり開かせてから煮るので、辛さはないのに香りはしっかり深く、子どもも一緒に食べられるまろやかさです。同じココナッツ煮込みでも、煮詰め切るルンダンとは正反対の、汁ごと味わうやさしい一品です。</p>
           <h4>材料（3〜4人分）</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>2枚（約600g・大きめに切る）</b></li>
-            <li>ココナッツミルク<b>400ml</b></li>
-            <li>水<b>200ml</b></li>
-            <li>サラダ油<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button><b>2本（白い部分を叩いて結ぶ）</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>2枚</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button><b>3枚</b></li>
-            <li>塩<b>小さじ1〜</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>フライドオニオン（市販品でOK）<b>適量（仕上げ用）</b></li>
-            <li>―― スパイスペースト ――<b></b></li>
-            <li>玉ねぎ（本場はエシャロット）<b>1/2個（粗く切る）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>3片</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button><b>15g</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）<b>20g</b></li>
-            <li>キャンドルナッツ（あれば。マカダミアナッツで代用可）<b>3個</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="whitepepper">白胡椒パウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button><b>小さじ1/3（ほんのり色づけ用）</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>2枚（約600g・大きめに切る）</b></span></li>
+            <li><span class="ing-name">ココナッツミルク</span><span class="ing-amount"><b>400ml</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>200ml</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button></span><span class="ing-amount"><b>2本（白い部分を叩いて結ぶ）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button></span><span class="ing-amount"><b>3枚</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">フライドオニオン（市販品でOK）</span><span class="ing-amount"><b>適量（仕上げ用）</b></span></li>
+            <li><span class="ing-name">―― スパイスペースト ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">玉ねぎ（本場はエシャロット）</span><span class="ing-amount"><b>1/2個（粗く切る）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>3片</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button></span><span class="ing-amount"><b>15g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）</span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name">キャンドルナッツ（あれば。マカダミアナッツで代用可）</span><span class="ing-amount"><b>3個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="whitepepper">白胡椒パウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button></span><span class="ing-amount"><b>小さじ1/3（ほんのり色づけ用）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5208,29 +5212,29 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">インドネシアを代表するチキンスープです。「ソト」はスープ、「アヤム」は鶏のこと。鶏をターメリックやレモングラスと一緒に煮たスープは、澄んだ黄金色になります。<br>器には春雨ともやしを入れ、ほぐした鶏肉とゆで卵をのせて熱々のスープを注ぐ、屋台でも家庭でも愛される一杯。辛さはサンバル（唐辛子の薬味）を別添えにして各自で足す方式なので、スープそのものは辛くありません。仕上げにライムをキュッと絞ると、香りが一気に爽やかに開きます。<br>ココナッツミルクで煮る「白い」オポールアヤムとは、同じインドネシアの鶏料理でも正反対の顔。白と金、並べて覚えると楽しいペアです。</p>
           <h4>材料（3〜4人分）</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>2枚（約600g）</b></li>
-            <li>水<b>1.2L</b></li>
-            <li>サラダ油<b>大さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button><b>2本（白い部分を叩いて結ぶ）</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>2枚</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button><b>3枚</b></li>
-            <li>塩<b>小さじ1〜</b></li>
-            <li>砂糖<b>小さじ1</b></li>
-            <li>ゆで卵<b>3〜4個（半分に切る）</b></li>
-            <li>もやし<b>1袋（約200g）</b></li>
-            <li>春雨<b>50g</b></li>
-            <li>フライドオニオン（市販品でOK）<b>適量（仕上げ用）</b></li>
-            <li>ライム（なければレモン）<b>1個（くし形切り・仕上げ用）</b></li>
-            <li>―― スパイスペースト ――<b></b></li>
-            <li>玉ねぎ（本場はエシャロット）<b>1/2個（粗く切る）</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>3片</b></li>
-            <li><button class="ing-link" type="button" data-open="ginger">生姜</button><b>15g</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）<b>20g</b></li>
-            <li>キャンドルナッツ（あれば。マカダミアナッツで代用可）<b>3個</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="whitepepper">白胡椒パウダー</button><b>小さじ1/2</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>2枚（約600g）</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>1.2L</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button></span><span class="ing-amount"><b>2本（白い部分を叩いて結ぶ）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">こぶみかんの葉</button></span><span class="ing-amount"><b>3枚</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">ゆで卵</span><span class="ing-amount"><b>3〜4個（半分に切る）</b></span></li>
+            <li><span class="ing-name">もやし</span><span class="ing-amount"><b>1袋（約200g）</b></span></li>
+            <li><span class="ing-name">春雨</span><span class="ing-amount"><b>50g</b></span></li>
+            <li><span class="ing-name">フライドオニオン（市販品でOK）</span><span class="ing-amount"><b>適量（仕上げ用）</b></span></li>
+            <li><span class="ing-name">ライム（なければレモン）</span><span class="ing-amount"><b>1個（くし形切り・仕上げ用）</b></span></li>
+            <li><span class="ing-name">―― スパイスペースト ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">玉ねぎ（本場はエシャロット）</span><span class="ing-amount"><b>1/2個（粗く切る）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>3片</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button></span><span class="ing-amount"><b>15g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button>（生姜で代用可）</span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name">キャンドルナッツ（あれば。マカダミアナッツで代用可）</span><span class="ing-amount"><b>3個</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミンパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="whitepepper">白胡椒パウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5267,18 +5271,18 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">ベルギー・フランドル地方の牛肉のビール煮込み。飴色玉ねぎの甘みとダークビールのコクに、ローリエとタイム、マスタードが静かに効いた、ほろほろ崩れる冬のごちそうです。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>牛すね肉（なければ肩ロースやバラの塊）<b>400g（大きめのひと口大）</b></li>
-            <li>玉ねぎ<b>2個（約400g・薄切り）</b></li>
-            <li>ダークビール<b>1本（330ml）※黒ビールやスタウトでも可</b></li>
-            <li>小麦粉<b>大さじ1</b></li>
-            <li>バターか油<b>大さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">粒マスタード</button><b>大さじ1½</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ローリエ</button><b>2枚</b></li>
-            <li><button class="ing-link" type="button" data-open="thyme">タイム</button><b>2〜3枝（乾燥なら小さじ½）</b></li>
-            <li>黒砂糖かブラウンシュガー<b>大さじ1</b></li>
-            <li>酢<b>小さじ1</b></li>
-            <li>塩・<button class="ing-link" type="button" data-open="pepper">黒胡椒</button><b>適量</b></li>
-            <li>食パン<b>1枚（マスタードを塗って使う・本場の裏技）</b></li>
+            <li><span class="ing-name">牛すね肉（なければ肩ロースやバラの塊）</span><span class="ing-amount"><b>400g（大きめのひと口大）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>2個（約400g・薄切り）</b></span></li>
+            <li><span class="ing-name">ダークビール</span><span class="ing-amount"><b>1本（330ml）※黒ビールやスタウトでも可</b></span></li>
+            <li><span class="ing-name">小麦粉</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">バターか油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">粒マスタード</button></span><span class="ing-amount"><b>大さじ1½</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ローリエ</button></span><span class="ing-amount"><b>2枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="thyme">タイム</button></span><span class="ing-amount"><b>2〜3枝（乾燥なら小さじ½）</b></span></li>
+            <li><span class="ing-name">黒砂糖かブラウンシュガー</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">酢</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">塩・<button class="ing-link" type="button" data-open="pepper">黒胡椒</button></span><span class="ing-amount"><b>適量</b></span></li>
+            <li><span class="ing-name">食パン</span><span class="ing-amount"><b>1枚（マスタードを塗って使う・本場の裏技）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5311,12 +5315,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">マスタードシードを酢に浸して、粗く潰して、数日寝かせるだけ。イエローのまろやかさとブラウンのキレを好みの配分で作れる、手作り調味料の入門編です。</p>
           <h4>材料（小さめの瓶1個分・約120ml）</h4>
           <ul class="ing">
-            <li><button class="ing-link" type="button" data-open="mustard">イエローマスタードシード</button><b>30g</b></li>
-            <li><button class="ing-link" type="button" data-open="mustard">ブラウンマスタードシード</button><b>10g（辛さ担当。なければイエローのみでも可）</b></li>
-            <li>酢（白ワインビネガーか米酢）<b>60ml</b></li>
-            <li>水<b>30ml</b></li>
-            <li>塩<b>小さじ½</b></li>
-            <li>はちみつ<b>小さじ1〜2（砂糖でも可）</b></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">イエローマスタードシード</button></span><span class="ing-amount"><b>30g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="mustard">ブラウンマスタードシード</button></span><span class="ing-amount"><b>10g（辛さ担当。なければイエローのみでも可）</b></span></li>
+            <li><span class="ing-name">酢（白ワインビネガーか米酢）</span><span class="ing-amount"><b>60ml</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>30ml</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ½</b></span></li>
+            <li><span class="ing-name">はちみつ</span><span class="ing-amount"><b>小さじ1〜2（砂糖でも可）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5350,15 +5354,15 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">レモングラスパウダーを使い切るための一品。生のレモングラスは繊維が残りますが、パウダーなら漬け込みが均一になって、焼くだけでベトナムの屋台みたいな香りに。ナンプラーと砂糖の甘辛さで、ごはんが進みます。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>鶏もも肉<b>1枚（約300g）</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラスパウダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="garlic">にんにく</button><b>1片（すりおろし。チューブ小さじ1でも）</b></li>
-            <li>ナンプラー<b>大さじ1と1/2</b></li>
-            <li>砂糖<b>小さじ2（ココナッツシュガーでも）</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button><b>小さじ1/2（色づけ、なくても可）</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>ひとつまみ（お好みで）</b></li>
-            <li>油<b>大さじ1（漬け込み用）＋焼く用少々</b></li>
-            <li>添え<b>ごはん、きゅうりやレタス、ライム（レモンでも）</b></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>1枚（約300g）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラスパウダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="garlic">にんにく</button></span><span class="ing-amount"><b>1片（すりおろし。チューブ小さじ1でも）</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>大さじ1と1/2</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ2（ココナッツシュガーでも）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button></span><span class="ing-amount"><b>小さじ1/2（色づけ、なくても可）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>ひとつまみ（お好みで）</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1（漬け込み用）＋焼く用少々</b></span></li>
+            <li><span class="ing-name">添え</span><span class="ing-amount"><b>ごはん、きゅうりやレタス、ライム（レモンでも）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5394,29 +5398,29 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">家庭で生まれた、ピーナッツが主役のカレー。水分はヨーグルトだけ、ココナッツミルクはパウダーをスパイスと一緒に炒めて、仕上げにチャンキー（粒入り）ピーナッツバターを溶かし込みます。西アフリカのピーナッツシチュー「マフェ」にも通じる一品です。※ピーナッツはアレルギー表示の対象品目です。アレルギーのある方はご注意ください。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>―― 漬け込み ――<b></b></li>
-            <li>鶏もも肉<b>1枚（約300g・一口大）</b></li>
-            <li>ヨーグルト<b>100g</b></li>
-            <li>はちみつ<b>大さじ1</b></li>
-            <li>塩<b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミン</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダー</button><b>小さじ1</b></li>
-            <li>―― ベースと仕上げ ――<b></b></li>
-            <li>玉ねぎ<b>1個（薄切り）</b></li>
-            <li>バター<b>20g</b></li>
-            <li>チューブにんにく<b>小さじ1</b></li>
-            <li>チューブしょうが<b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="cumin">クミン</button><b>小さじ1</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリック</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダー</button><b>小さじ2</b></li>
-            <li><button class="ing-link" type="button" data-open="cinnamon">シナモン</button><b>小さじ1/4〜1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">チリパウダー</button><b>お好みで（仕上げにひとつまみから）</b></li>
-            <li>ココナッツミルクパウダー<b>大さじ3</b></li>
-            <li>ケチャップ<b>大さじ2</b></li>
-            <li>チャンキーピーナッツバター<b>大さじ3〜4</b></li>
-            <li>ココナッツシュガー<b>小さじ1〜2</b></li>
-            <li>塩<b>適量（仕上げの調整）</b></li>
+            <li><span class="ing-name">―― 漬け込み ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>1枚（約300g・一口大）</b></span></li>
+            <li><span class="ing-name">ヨーグルト</span><span class="ing-amount"><b>100g</b></span></li>
+            <li><span class="ing-name">はちみつ</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミン</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">―― ベースと仕上げ ――</span><span class="ing-amount"><b></b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1個（薄切り）</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name">チューブにんにく</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">チューブしょうが</span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cumin">クミン</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリック</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダー</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="cinnamon">シナモン</button></span><span class="ing-amount"><b>小さじ1/4〜1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">チリパウダー</button></span><span class="ing-amount"><b>お好みで（仕上げにひとつまみから）</b></span></li>
+            <li><span class="ing-name">ココナッツミルクパウダー</span><span class="ing-amount"><b>大さじ3</b></span></li>
+            <li><span class="ing-name">ケチャップ</span><span class="ing-amount"><b>大さじ2</b></span></li>
+            <li><span class="ing-name">チャンキーピーナッツバター</span><span class="ing-amount"><b>大さじ3〜4</b></span></li>
+            <li><span class="ing-name">ココナッツシュガー</span><span class="ing-amount"><b>小さじ1〜2</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>適量（仕上げの調整）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
@@ -5456,23 +5460,23 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <p class="intro">スープカレー店で出会った味に寄せた、お家版の牛肉スープ。決め手は「柑橘の酸味＋辛さ＋澄んだスープ」で、仕上げのライムが味を引き締めます。鶏版のソトアヤムとは兄弟分の関係。圧力鍋は使わず、普通の鍋でコトコト煮ます。</p>
           <h4>材料（2人分）</h4>
           <ul class="ing">
-            <li>牛バラブロック（または すね）<b>300g</b></li>
-            <li>水<b>1L</b></li>
-            <li><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button><b>1本（根元を包丁の背で潰す）</b></li>
-            <li><button class="ing-link" type="button" data-open="galangal">ガランガル</button><b>3〜4スライス（生姜で代用可、その場合は少し多め）</b></li>
-            <li><button class="ing-link" type="button" data-open="kaffirlime">バイマックルー（こぶみかんの葉）</button><b>3枚</b></li>
-            <li><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button><b>1枚（サラムリーフの代用）</b></li>
-            <li>玉ねぎ<b>1/2個（薄切り）</b></li>
-            <li>にんにく<b>2片（潰す）</b></li>
-            <li>トマト<b>1個（くし形）</b></li>
-            <li><button class="ing-link" type="button" data-open="chili">赤唐辛子</button><b>2〜3本（好みで。種を取るとマイルド）</b></li>
-            <li><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button><b>小さじ1/2</b></li>
-            <li><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button><b>小さじ1</b></li>
-            <li>ライム<b>1個（レモンでも可）</b></li>
-            <li>塩<b>小さじ1〜（調整）</b></li>
-            <li>砂糖<b>小さじ1/2</b></li>
-            <li>ナンプラー<b>小さじ1（あれば。なければ塩で調整）</b></li>
-            <li>油<b>大さじ1</b></li>
+            <li><span class="ing-name">牛バラブロック（または すね）</span><span class="ing-amount"><b>300g</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>1L</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="lemongrass">レモングラス</button></span><span class="ing-amount"><b>1本（根元を包丁の背で潰す）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="galangal">ガランガル</button></span><span class="ing-amount"><b>3〜4スライス（生姜で代用可、その場合は少し多め）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="kaffirlime">バイマックルー（こぶみかんの葉）</button></span><span class="ing-amount"><b>3枚</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="bayleaf">ベイリーフ</button></span><span class="ing-amount"><b>1枚（サラムリーフの代用）</b></span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/2個（薄切り）</b></span></li>
+            <li><span class="ing-name">にんにく</span><span class="ing-amount"><b>2片（潰す）</b></span></li>
+            <li><span class="ing-name">トマト</span><span class="ing-amount"><b>1個（くし形）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="chili">赤唐辛子</button></span><span class="ing-amount"><b>2〜3本（好みで。種を取るとマイルド）</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="turmeric">ターメリックパウダー</button></span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="coriander">コリアンダーパウダー</button></span><span class="ing-amount"><b>小さじ1</b></span></li>
+            <li><span class="ing-name">ライム</span><span class="ing-amount"><b>1個（レモンでも可）</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1〜（調整）</b></span></li>
+            <li><span class="ing-name">砂糖</span><span class="ing-amount"><b>小さじ1/2</b></span></li>
+            <li><span class="ing-name">ナンプラー</span><span class="ing-amount"><b>小さじ1（あれば。なければ塩で調整）</b></span></li>
+            <li><span class="ing-name">油</span><span class="ing-amount"><b>大さじ1</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
