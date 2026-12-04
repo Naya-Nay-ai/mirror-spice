@@ -16,11 +16,11 @@ try{ if(localStorage.getItem("mirrorSpiceImagePrefV1")==="off"){ document.docume
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF6E9" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#211511" />
 <title>スパイス図鑑 | MIRROR SPICE</title>
-<meta name="description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta name="description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MIRROR SPICE" />
 <meta property="og:title" content="スパイス図鑑 | MIRROR SPICE" />
-<meta property="og:description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta property="og:description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta property="og:url" content="https://mirror-spice.vercel.app" />
 <meta property="og:image" content="https://mirror-spice.vercel.app/assets/illust-friends.webp" />
 <meta property="og:image:width" content="1920" />
@@ -28,7 +28,7 @@ try{ if(localStorage.getItem("mirrorSpiceImagePrefV1")==="off"){ document.docume
 <meta property="og:image:alt" content="笑顔のスパイスキャラクターたちが並んだ MIRROR SPICE のイラスト" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="スパイス図鑑 | MIRROR SPICE" />
-<meta name="twitter:description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta name="twitter:description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta name="twitter:image" content="https://mirror-spice.vercel.app/assets/illust-friends.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1118,12 +1118,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
   <nav class="page-nav" aria-label="ページを選ぶ">
     <span class="page-nav-label">まずは入口マップから ― 行きたい場所をタップすると、そのページに飛びます</span>
     <button class="page-btn on" type="button" data-page="gate" aria-current="page"><span class="pb-no">MAP</span>入口マップ</button>
-    <button class="page-btn" type="button" data-page="zukan"><span class="pb-no">No.01</span>スパイス図鑑<span class="pb-count">全100種</span></button>
+    <button class="page-btn" type="button" data-page="zukan"><span class="pb-no">No.01</span>スパイス図鑑<span class="pb-count">全105種</span></button>
     <button class="page-btn" type="button" data-page="charts"><span class="pb-no">No.02</span>マニア図解<span class="pb-count">8点</span></button>
     <button class="page-btn" type="button" data-page="lab"><span class="pb-no">No.03</span>実験ノート</button>
     <button class="page-btn" type="button" data-page="blend"><span class="pb-no">No.04</span>ブレンド<span class="pb-count">13種</span></button>
     <button class="page-btn" type="button" data-page="recipes"><span class="pb-no">No.05</span>レシピ<span class="pb-count">60品＋ちょい足し</span></button>
-    <button class="page-btn" type="button" data-page="shelf"><span class="pb-no">No.06</span>私の棚<span class="pb-count" id="shelfNavCount">0/100</span></button>
+    <button class="page-btn" type="button" data-page="shelf"><span class="pb-no">No.06</span>私の棚<span class="pb-count" id="shelfNavCount">0/105</span></button>
     <button class="page-btn" type="button" data-page="winter"><span class="pb-no">Special</span>❄️ 冬のスパイス特集</button>
     <button class="page-btn" type="button" data-page="shindan"><span class="pb-no">Game</span>🔮 スパイス診断</button>
     <button class="page-btn" type="button" data-page="minilab"><span class="pb-no">Game</span>🧪 SPICE MINI LAB<span class="pb-count">今日の3問</span></button>
@@ -1188,7 +1188,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <circle class="pin" cx="150" cy="138" r="33" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="1.8"/>
           <text class="pin-emoji" x="150" y="151" text-anchor="middle" aria-hidden="true">📖</text>
           <text x="150" y="204" text-anchor="middle" font-size="16" font-weight="900" fill="var(--ink)">スパイス図鑑の森</text>
-          <text x="150" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">全100種 ・ No.01</text>
+          <text x="150" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">全105種 ・ No.01</text>
         </g>
         <!-- Charts -->
         <g class="map-node" data-goto="charts" tabindex="0" role="link" aria-label="マニア図解へ行く">
@@ -1241,7 +1241,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="d-icon" style="background:var(--yellow-soft)" aria-hidden="true">📖</span>
         <h3>スパイス図鑑<span class="en">Library</span></h3>
         <p>スパイス、🌿ハーブ、和スパイスを1種ずつ観察。検索とカテゴリ絞り込み、カードタップで学名・成分・使い分けまで開けます。</p>
-        <span class="d-count">100種収録（No.01〜82＋🌿H1〜H18）</span><span class="d-go">図鑑の森へ行く →</span>
+        <span class="d-count">105種収録（No.01〜85＋🌿H1〜H20）</span><span class="d-go">図鑑の森へ行く →</span>
       </button>
       <button class="dest-card" type="button" data-goto="charts">
         <span class="d-no">No.02 ― Hill</span>
@@ -1304,7 +1304,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="d-icon" style="background:var(--red-soft)" aria-hidden="true">✨</span>
         <h3>今日のスパイス<span class="en">Random</span></h3>
         <p>行き先に迷ったら、ランダムで1種引くおみくじ。知らないスパイスとの出会いがここから始まります。</p>
-        <span class="d-count">100種から1種</span><span class="d-go">今日のスパイスを引く →</span>
+        <span class="d-count">105種から1種</span><span class="d-go">今日のスパイスを引く →</span>
       </button>
     </div>
   </section>
@@ -1363,7 +1363,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
 
       <article class="fig-card wide">
         <h3>① 辛さ × 香り ポジショニングマップ <span class="en">Heat × Aroma Map</span></h3>
-        <svg class="chart" viewBox="0 0 720 470" role="img" aria-label="スパイス・ハーブ・和スパイス全100種を辛さと香りの強さで配置した散布図">
+        <svg class="chart" viewBox="0 0 720 470" role="img" aria-label="スパイス・ハーブ・和スパイス全105種を辛さと香りの強さで配置した散布図">
           <rect x="90" y="30" width="550" height="185" fill="var(--pink-soft)" opacity=".55"/>
           <rect x="90" y="215" width="275" height="185" fill="var(--yellow-soft)" opacity=".5"/>
           <text class="quadrant" x="628" y="52" text-anchor="end">辛くて、香りも主役級</text>
@@ -1484,8 +1484,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <g class="plot-dot" data-plot="cacaonib"><circle cx="195" cy="215" r="15" fill="var(--brown)"/><text x="195" y="220" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFDF8">81</text></g>
           <g class="plot-dot" data-plot="goraka"><circle cx="205" cy="330" r="15" fill="var(--red)"/><text x="205" y="335" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFDF8">82</text></g>
           <g class="plot-dot" data-plot="holybasil"><circle cx="198" cy="92" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="198" y="96" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H18</text><text x="211" y="82" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="savory"><circle cx="282" cy="198" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="282" y="202" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H19</text><text x="295" y="188" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="moringa"><circle cx="100" cy="378" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="100" y="382" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H20</text><text x="113" y="368" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="hempseed"><circle cx="190" cy="368" r="17" fill="var(--brown)"/><text x="190" y="373" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">83</text></g>
+          <g class="plot-dot" data-plot="colanut"><circle cx="278" cy="355" r="17" fill="var(--brown)"/><text x="278" y="360" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">84</text></g>
+          <g class="plot-dot" data-plot="basilseed"><circle cx="152" cy="383" r="17" fill="var(--ink2)"/><text x="152" y="388" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">85</text></g>
         </svg>
-        <p class="fig-note">番号は図鑑カードの No. と同じ。点の位置は目安です。<br>左上に集まるのは「辛くないけど香りで主役を張る」組、右端の 02 チリだけが辛さ突出型です。<br>40 バニラと 47 トンカビーンは左上の「甘い香り最強」ゾーン、41 スマックと 44 アナトーは辛さゼロの色・酸味チーム、46 アレッポペッパーは中辛ゾーン、50 マーガオは 39 ティムールの近くで柑橘組にいます。51 生姜は、辛さ控えめ・香りしっかりの真ん中あたりです。<br>🌿マークのハーブ（H1〜H18）はどれも辛さゼロなので左側に集まり、H1 バジルと H2 パクチーは香りの主役ゾーン、H8 パセリは控えめな土台ゾーンにいます。<br>52 わさびと55 和からしは「鼻に抜ける辛さ」組として右寄り、59 ピパーチは31 ヒハツの近く、54 ゆずと58 月桃は柑橘と清涼感の香り組にいます。60 グリーンペッパーは08 ブラックペッパーと同系の中段に、62 コチュカルは中辛ゾーンに、61 ケッパーと63 ハイビスカスは辛さゼロの酸味組にいます。H16 タイバジルは H1 スイートバジルの近くでアニス系の香り組に、H17 ローズペタルは甘いフローラルの香り組に、64 マハレブは甘い香りのゾーンに、65 アナルダナは 41 スマックや 25 タマリンドと並ぶ酸味組にいます。66 カスリメティは 11 フェヌグリーク（種）と同じ植物の葉の乾燥品で、辛さゼロ・香り中くらいの左側にいます。70 青花椒は 17 花椒・39 ティムールのそばの「痺れ＋柑橘」組に、71 ピメントンは 12 パプリカの親戚として中段の燻製ゾーンにいます。72 青ゆずは 54 ゆずの隣の柑橘ゾーンに、73 青唐辛子は 02 チリへ続く「生の辛さ」ゾーンにいます。79 メースは 21 ナツメグと同じ実の外側（仮種皮）で甘い香りのゾーンに、80 セロリシードはセリ科シードの仲間として左側の香り中くらいの高さにいます。81 カカオニブは辛さゼロのチョコの香りの組、82 ゴラカは 25 タマリンドや 65 アナルダナと並ぶ酸味組です。🌿H18 ホーリーバジルは H16 タイバジルの近くで、クローブ寄りの香り組にいます。<br>なお、ペッパーの話をひとつ：08 ブラックペッパー／35 ホワイトペッパー／60 グリーンペッパーは、全部おなじ植物 Piper nigrum の実で、収穫時期と加工の違いだけの三兄弟です（マップでも中段に並んでいます）。一方 52 わさびはアブラナ科の別植物で、辛さの成分もピペリンではなくアリルイソチオシアネート——「ペッパー」ではありません。</p>
+        <p class="fig-note">番号は図鑑カードの No. と同じ。点の位置は目安です。<br>左上に集まるのは「辛くないけど香りで主役を張る」組、右端の 02 チリだけが辛さ突出型です。<br>40 バニラと 47 トンカビーンは左上の「甘い香り最強」ゾーン、41 スマックと 44 アナトーは辛さゼロの色・酸味チーム、46 アレッポペッパーは中辛ゾーン、50 マーガオは 39 ティムールの近くで柑橘組にいます。51 生姜は、辛さ控えめ・香りしっかりの真ん中あたりです。<br>🌿マークのハーブ（H1〜H20）はどれも辛さゼロなので左側に集まり、H1 バジルと H2 パクチーは香りの主役ゾーン、H8 パセリは控えめな土台ゾーンにいます。<br>52 わさびと55 和からしは「鼻に抜ける辛さ」組として右寄り、59 ピパーチは31 ヒハツの近く、54 ゆずと58 月桃は柑橘と清涼感の香り組にいます。60 グリーンペッパーは08 ブラックペッパーと同系の中段に、62 コチュカルは中辛ゾーンに、61 ケッパーと63 ハイビスカスは辛さゼロの酸味組にいます。H16 タイバジルは H1 スイートバジルの近くでアニス系の香り組に、H17 ローズペタルは甘いフローラルの香り組に、64 マハレブは甘い香りのゾーンに、65 アナルダナは 41 スマックや 25 タマリンドと並ぶ酸味組にいます。66 カスリメティは 11 フェヌグリーク（種）と同じ植物の葉の乾燥品で、辛さゼロ・香り中くらいの左側にいます。70 青花椒は 17 花椒・39 ティムールのそばの「痺れ＋柑橘」組に、71 ピメントンは 12 パプリカの親戚として中段の燻製ゾーンにいます。72 青ゆずは 54 ゆずの隣の柑橘ゾーンに、73 青唐辛子は 02 チリへ続く「生の辛さ」ゾーンにいます。79 メースは 21 ナツメグと同じ実の外側（仮種皮）で甘い香りのゾーンに、80 セロリシードはセリ科シードの仲間として左側の香り中くらいの高さにいます。81 カカオニブは辛さゼロのチョコの香りの組、82 ゴラカは 25 タマリンドや 65 アナルダナと並ぶ酸味組です。🌿H18 ホーリーバジルは H16 タイバジルの近くで、クローブ寄りの香り組にいます。<br>なお、ペッパーの話をひとつ：08 ブラックペッパー／35 ホワイトペッパー／60 グリーンペッパーは、全部おなじ植物 Piper nigrum の実で、収穫時期と加工の違いだけの三兄弟です（マップでも中段に並んでいます）。一方 52 わさびはアブラナ科の別植物で、辛さの成分もピペリンではなくアリルイソチオシアネート——「ペッパー」ではありません。</p>
       </article>
 
       <article class="fig-card wide">
@@ -1533,9 +1538,9 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <g class="node" data-plot="tonka"><circle cx="462" cy="402" r="26" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="462" y="406" text-anchor="middle" font-size="9.5" font-weight="900" fill="var(--ink)">トンカビーン</text></g>
           <g class="node" data-plot="sumac"><circle cx="82" cy="318" r="25" fill="var(--red-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="82" y="323" text-anchor="middle" font-size="11" font-weight="900" fill="var(--ink)">スマック</text></g>
           <g class="node" data-plot="tamarind"><circle cx="48" cy="130" r="25" fill="var(--pink-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="48" y="134" text-anchor="middle" font-size="10.5" font-weight="900" fill="var(--ink)">タマリンド</text></g>
-          <text x="14" y="422" font-size="11" font-weight="700" fill="var(--ink3)">※代表的な相性の抜粋です（全100種の全組み合わせではありません）</text>
+          <text x="14" y="422" font-size="11" font-weight="700" fill="var(--ink3)">※代表的な相性の抜粋です（全105種の全組み合わせではありません）</text>
         </svg>
-        <p class="fig-note">実線はクミンを中心とした定番の組み合わせ、ピンクの破線は特別な関係：ターメリック×ペッパーは吸収率の相乗効果コンビ、チリ×スターアニスとスターアニス×カルダモンは煮込みとチャイで重なる甘い香りのライン、カルダモン×シナモンは甘い香り同士の鉄板ペアです。緑の細線は、痺れ・甘い香り・酸味の相性です：花椒・ティムール・山椒の「痺れ三兄弟」はチリと組んで麻×辣に、バニラとトンカビーンはカルダモンやシナモンと重なる甘い香りのライン、スマックとタマリンドはクミンにつながる酸味のラインです。<br>このマップは100種すべての組み合わせではなく、代表的な相性を抜粋したものです。丸をタップすると、そのスパイスの図鑑詳細が開きます。</p>
+        <p class="fig-note">実線はクミンを中心とした定番の組み合わせ、ピンクの破線は特別な関係：ターメリック×ペッパーは吸収率の相乗効果コンビ、チリ×スターアニスとスターアニス×カルダモンは煮込みとチャイで重なる甘い香りのライン、カルダモン×シナモンは甘い香り同士の鉄板ペアです。緑の細線は、痺れ・甘い香り・酸味の相性です：花椒・ティムール・山椒の「痺れ三兄弟」はチリと組んで麻×辣に、バニラとトンカビーンはカルダモンやシナモンと重なる甘い香りのライン、スマックとタマリンドはクミンにつながる酸味のラインです。<br>このマップは105種すべての組み合わせではなく、代表的な相性を抜粋したものです。丸をタップすると、そのスパイスの図鑑詳細が開きます。</p>
       </article>
 
       <article class="fig-card wide">
@@ -4784,6 +4789,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
             <button class="chip spice" data-open="staranise" type="button">スターアニス</button>
             <button class="chip spice" data-open="vanilla" type="button">バニラ</button>
             <button class="chip spice" data-open="juniper" type="button">ジュニパーベリー</button>
+            <button class="chip spice" data-open="colanut" type="button">コーラナッツ</button>
           </div>
           <p class="intro">温かみのあるスパイスと柑橘を黒糖で煮出して作る、手作りコーラの素です。コーラの「あの味」の正体は、実はシナモンやクローブ、柑橘の皮とバニラの重なり。市販のコーラとは別物の、香りが主役のシロップができあがります。<br>材料はスーパーでそろう顔ぶれだけ。コーラナッツは歴史的なコーラ飲料にも使われてきた材料。ジュニパーベリーは香りに奥行きを出すためのアレンジです。どちらも『あれば』の材料なので、気軽に作れます。できあがったシロップは割り方ひとつで3通りに楽しめます。</p>
           <h4>材料（シロップ約300〜400ml分）</h4>
@@ -5568,7 +5574,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
     </div>
 
     <div class="shelf-stats">
-      <div class="shelf-stat"><b><span id="shelfCount">0</span> / 100</b><span>棚のスパイス</span></div>
+      <div class="shelf-stat"><b><span id="shelfCount">0</span> / 105</b><span>棚のスパイス</span></div>
       <div class="shelf-stat"><b id="shelfBmStat">0 / 60</b><span>しおりしたレシピ</span></div>
       <div class="shelf-progress"><span class="sp-label">コレクションの進み具合</span><span class="sp-track"><i id="shelfProgressBar"></i></span></div>
     </div>
@@ -6583,13 +6589,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
       <button class="photo-pref-btn" type="button" data-photo-pref aria-pressed="true">図鑑の写真：ON</button>
     </div>
     <span class="en">Thank you for opening this little library.</span>
-    スパイス図鑑（全100種：No.01〜82＋🌿ハーブ枠H1〜H18・ブレンド13種・レシピ60品＋ちょい足し11）<br>
+    スパイス図鑑（全105種：No.01〜85＋🌿ハーブ枠H1〜H20・ブレンド13種・レシピ60品＋ちょい足し11）<br>
     香りの感じ方には個人差があります。分量は目安として、少しずつ好みに寄せてください。
     <div class="copyright">
       <span class="room cinzel">MIRROR ROOM</span>
       <span class="copy">© 2026 MIRROR ROOM — by Naya × Nay × Omochi</span>
     </div>
-    <p class="sources">画像について：本ページの画像（市場のスパイス・全100種のスパイス・ハーブ・和スパイス・完成料理60品・イラスト3点）はすべて、この図鑑のためにAIで生成したオリジナル画像です。第三者の写真は使用していません。<br>各スパイスの色・形・質感は実物に忠実に作っていますが、実写ではないため、実際の商品や実物とは細部の見え方が異なる場合があります。図解の数値（スコヴィル値・保存期間など）は代表的な目安で、品種や商品によって変わります。</p>
+    <p class="sources">画像について：本ページの画像（市場のスパイス・全105種のスパイス・ハーブ・和スパイス・完成料理60品・イラスト3点）はすべて、この図鑑のためにAIで生成したオリジナル画像です。第三者の写真は使用していません。<br>各スパイスの色・形・質感は実物に忠実に作っていますが、実写ではないため、実際の商品や実物とは細部の見え方が異なる場合があります。図解の数値（スコヴィル値・保存期間など）は代表的な目安で、品種や商品によって変わります。</p>
   </div>
 </footer>
 
@@ -8425,6 +8431,63 @@ var SPICES = [
     mania:"世界の酸味スパイスを並べると地図が描けます。南インドはタマリンド、北インドはアムチュールとアナルダナ、中東はスマック、そしてスリランカはゴラカ。ゴラカの実は小さなかぼちゃのような形で、割って干すと黒い三日月に化けます。「ガルシニア」の名でサプリ売り場に並ぶこともある実ですが、この図鑑ではあくまでスリランカの食卓の酸味として紹介します。味の仕事が本業の実です。"
   },
   {
+    id:"hempseed", no:"83", name:"麻の実", en:"Hemp Seed", alias:"麻の実 あさのみ 麻の実ハーツ ヘンプシード ヘンプ Hemp Seed",
+    latin:"Cannabis sativa（アサ科）",
+    img:"assets/hempseed.webp", alt:"小皿にゆったり盛った麻の実のむき実と、リネンの上に散らした殻付きの実",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"殻付きはパリッと香ばしく、むき実はごまよりもまろやかで、ナッツのようなやさしいコク。クセが少なく、ほかの味を邪魔しません。",
+    heat:0, aroma:1,
+    trivia:"七味唐辛子の中でいちばん大きな粒が、この麻の実。縄文時代の遺跡からは麻の種子が出土していて、食用にされていたと考えられています。とても古くから、日本の暮らしと関わってきた食材です。",
+    origin:"中央アジア", part:"種子（実）", form:"ホール（殻付き）／むき実／油",
+    component:"日本食品標準成分表に載る乾燥種子（発芽防止処理がされた市販品）では、たんぱく質が約3割。必須アミノ酸9種をすべて含みます。油分の中心はリノール酸とα-リノレン酸。えごま（No.56）と並ぶ「栄養の詰まった実」です。",
+    uses:["七味唐辛子の材料として（図鑑のブレンドからもたどれる実）", "むき実をサラダや和え物、ごはんにパラリと", "麻の実油（ヘンプシードオイル）を仕上げに回しかけて"],
+    boxA:"殻付き（ホール）", seedText:"七味に入っているのはこの形。パリッとした食感が担当で、炒って塩少々でも香ばしいおつまみになります。",
+    boxB:"むき実", powderText:"殻をむいたやわらかい実。そのまま食べやすく、サラダやヨーグルト、スープのトッピングに。油は熱に弱いので加熱せず仕上げに。",
+    pairing:"ごま（No.57）、えごま（No.56）、味噌、唐辛子",
+    storage:"油分が多い実なので、密閉して冷暗所。開封後は冷蔵が安心です。",
+    access:"◎ 身近なところに：七味唐辛子としてならスーパーでいつでも。むき実や油は健康食品店・通販で、ホールはスパイス専門店や通販にあります。",
+    sub:"ごまとえごまで「香ばしい実」の役割は代用できます。ただし麻の実のまろやかなコクとパリッとした殻の食感は、この実ならではです。",
+    mania:"名前から誤解されがちですが、食品用の麻の実と栽培用の種子は区別が必要です。食品にはTHCの残留限度などの基準があり、栽培や種子の輸入には別途法律上の規制と必要な手続きがあります。食用には、国内で食品として適法に流通している麻の実を選びましょう。"
+  },
+  {
+    id:"colanut", no:"84", name:"コーラナッツ", en:"Kola Nut", alias:"コーラナッツ コーラの実 Kola Nut Cola Nut",
+    latin:"Cola acuminata／Cola nitida（アオイ科）",
+    img:"assets/colanut.webp", alt:"木の板に置いた乾燥コーラナッツのホールと、自然に割って断面を見せた実",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"まず強い苦みと渋み。タンニンのキュッと締まる感じの奥に、ほのかな甘い香り。単体でおいしく食べる実ではなく、「苦みと香りの素」として使う実です。",
+    heat:0, aroma:1,
+    trivia:"炭酸飲料「コーラ」の名前の由来になった実。1886年に生まれたコカ・コーラも、最初はこの実の抽出物を使っていました。",
+    origin:"西アフリカ（熱帯雨林）", part:"種子", form:"乾燥ホール／パウダー",
+    component:"カフェインを含む実で、含有量は種類や製品によって異なります。ほかにカカオと同じテオブロミン、渋みのもとのタンニン。",
+    uses:["手作りコーラの素に、本来の材料として", "西アフリカでは生の実を噛む嗜好品として、客人を迎える贈り物にも", "苦み付けに、少量を煮出して飲み物やソースの隠し味に"],
+    boxA:"ホール（乾燥）", seedText:"乾燥品は硬いので、使う分だけ砕くか削って。苦みが強いので、最初はほんの少量から試してください。",
+    boxB:"パウダー", powderText:"粉ならコーラの素にそのまま混ぜ込めます。カフェインを含む実なので、分量は「スパイスのひとつ」ではなく、カフェインを摂ることとして意識するのが安全です。",
+    pairing:"シナモン、クローブ、バニラ、柑橘類、砂糖",
+    storage:"密閉・遮光・乾燥した場所で。カフェインを含むので、子どもの手の届かない場所に。",
+    access:"△ 専門店・通販向き：スパイス専門店や輸入食材店、通販で。日本では粉末（パウダー）で売られていることが多く、ホールはさらに見かけにくいです。スーパーではまず見かけません。",
+    sub:"完全な代用はありません。図鑑の「手作りコーラの素」でも\"あれば\"枠の材料で、なくてもコーラは作れます。苦みとカフェインだけを寄せるなら濃いコーヒーやカカオニブ（No.81）少量でも雰囲気は出ますが、風味は別物です。",
+    mania:"西アフリカでは単なる嗜好品ではなく、客人への贈り物や儀式に使われる、社会的な意味を持つ実。生産量の半分以上はナイジェリアが占めます。「コーラ」という名前そのものが、この実から来ています。 ⚠ 注意：カフェインを含む実です。子どもや妊娠中の方は、摂取を避けるか、医療専門家に確認してください。カフェインに弱い方も同様に慎重に。カフェイン量が分からない製品を、ふつうのスパイスと同じ感覚で使うことは避けてください。夕方以降の摂取も、眠りのためには控えたほうが無難です。"
+  },
+  {
+    id:"basilseed", no:"85", name:"スイートバジルシード", en:"Sweet Basil Seed（Sabja / Tukmaria）", alias:"スイートバジルシード バジルシード サブジャ トゥクマリア Basil Seed Sabja Tukmaria",
+    latin:"Ocimum basilicum（シソ科）— バジル（H1）と同じ植物の種",
+    img:"assets/basilseed.webp", alt:"ガラスの器の水で膨らんだスイートバジルシードと、木のスプーンにのせた乾燥シード",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"味も香りも、ほぼありません。主役は味ではなく、水で膨らんでできる透明なゼリーの、つるんとした食感と見た目です。",
+    heat:0, aroma:0,
+    trivia:"インドではサブジャ、トゥクマリアとも呼ばれます。葉のバジル（H1）とは同じ植物なのに、種はまったく別の食材として生きてきました。",
+    origin:"熱帯アジア（インド〜東南アジア）。栽培はのちに地中海沿岸にも広がりました。", part:"種子", form:"乾燥シード",
+    component:"種の表面の粘質物（食物繊維）が水を吸ってゼリー状に膨らみます。黒い芯を透明な膜が包む姿が、この食材のすべてです。",
+    uses:["ファルーダ（ローズシロップとミルクの飲むデザート）に", "レモネードやフルーツジュースに沈めて、食感のアクセントに", "かき氷やヨーグルト、フルーツポンチのトッピングに"],
+    boxA:"乾燥シード（戻す前）", seedText:"ごまより小さい黒い粒。小さじ1に水200mlほどを目安に、15〜30分ほど浸すと、一粒ずつ透明なゼリーの膜に包まれて大きく膨らみます（製品の表示がある場合は、そちらに従ってください）。膨らむ様子に驚くので、最初は少量から。",
+    boxB:"戻した状態", powderText:"冷たい飲み物に沈めて使います。グラスの底に沈むので、太めのストローかスプーンを添えると最後まで楽しめます。戻したものはその日のうちに使い切って。",
+    pairing:"ローズ、ミルク、レモン、ココナッツミルク、バニラアイス",
+    storage:"乾燥状態で密閉・常温保存。湿気で固まらないよう注意。",
+    access:"○ インド食材店・通販で手に入る：輸入食材店などで販売されています。スーパーの棚では見かけにくい部類です。",
+    sub:"チアシードが食感の方向の近い代用。ただしチアは戻すのに30分以上かかり、粒同士がまとまるとろみが出るので、仕上がりは少し変わります。「粒のつるん感」だけならタピオカやナタデココでも。",
+    mania:"ファルーダはペルシャに起源があるとされ、インドで育った「飲み物とデザートの中間」の一品。その黒い粒の正体がこの種です。間違えやすいのがホーリーバジル（H18）の種ですが、市販のバジルシードはスイートバジルの種。同じ Ocimum の仲間でも、葉を愛でる種と、種を食べる種で道が分かれました。 ⚠ 注意：乾燥した種子をそのまま飲み込まないでください。体内で水を吸って膨らむ性質があるので、必ず十分に水で膨らませてから使います。"
+  },
+  {
     id:"holybasil", no:"H18", name:"ホーリーバジル（ガパオ葉）", en:"Holy Basil / Tulsi", alias:"ホーリーバジル トゥルシー カパオ ガパオ バイカパオ Holy Basil Tulsi Kaprao",
     latin:"Ocimum tenuiflorum（シソ科）",
     img:"assets/img-42f09dd8c5ccd7e5.webp", alt:"木の板にのせた、淡い紫の花穂をつけたホーリーバジルの枝葉（葉は無傷でつやがある）",
@@ -8443,6 +8506,46 @@ var SPICES = [
     access:"△ アジア食材店で生・冷凍を見かけることがありますが、流通は少なめ。種や苗は手に入りやすく、夏の鉢植え栽培が確実な入手ルートです。",
     sub:"スイートバジル（No.H1）で代用できます（この図鑑のガパオ風ごはんもその家庭版）。ただし香りは甘い方向に寄り、辛みと野性味は控えめになります。",
     mania:"バジルの仲間は「別種」が多いのが面白いところ。スイートバジル（No.H1）とタイバジル（No.H16）は同じ種の変種違いですが、ホーリーバジルは学名からして別の種。インドではヒンドゥーの聖草「トゥルシー」として、家の庭に小さな祭壇を設けて祀る習慣があり、葉には緑のタイプと紫がかったタイプがあります。タイではこの葉が料理名になるほど主役級で、「ガパオ」と言えばまずこの葉のこと。これでスイート／タイ／ホーリーの「バジル三兄弟」が図鑑に揃いました。見分けは、ホーリーが一番ギザギザした葉と強い辛み、タイは紫の茎、スイートは丸みのある葉と甘い香りです。"
+  },
+  {
+    id:"savory", no:"H19", name:"セイボリー", en:"Savory / Summer Savory", alias:"セイボリー サマーセイボリー セーボリー Savory Summer Savory ボーネンクラウト",
+    latin:"Satureja hortensis（シソ科）",
+    img:"assets/savory.webp", alt:"陶器の小皿に盛った乾燥セイボリーのリーフと、木の板に置いた細い葉の生の枝",
+    cat:["herb"], catLabel:"リーフ（乾燥）", herb:true,
+    herbNote:"🌿 ハーブ枠：ヨーロッパの豆料理に欠かせない香り葉です。タイム（No.H5）やマジョラム（No.H12）の親戚で、乾燥リーフを主役に収録しています。",
+    flavor:"タイムに似たピリッとしたスパイシーさに、マジョラムのような甘みとミントのニュアンスが混ざる、温かみのある香り。オレガノやタイムよりやや軽やかで、豆料理にすっとなじみます。",
+    heat:0, aroma:3,
+    trivia:"ドイツ語では Bohnenkraut＝「豆のハーブ」。名前そのものが、いちばんの使い道を教えてくれます。",
+    origin:"地中海沿岸", part:"葉（茎葉）", form:"乾燥リーフ／生リーフ",
+    component:"香りの中心はカルバクロール（オレガノと共通の成分）で、γ-テルピネンやチモールも。タイムの親戚らしい、しっかりした香りの構成です。",
+    uses:["白インゲンやレンズ豆の煮込みに、煮はじめから一緒に", "いんげん豆とベーコンの炒め煮（ドイツの家庭料理の組み合わせ）", "ソーセージや詰め物、肉の煮込みの香り付けに"],
+    boxA:"乾燥リーフ", seedText:"乾燥しても香りが残りやすく、長く煮込む料理が得意。指で軽く揉んでから加えると香りが立ちます。",
+    boxB:"生の葉", powderText:"生はやわらかく繊細な香り。仕上げ近くに加えるのが向いています。日本では苗や生葉の入手が難しいので、乾燥が主役です。",
+    pairing:"豆、じゃがいも、トマト、豚肉、タイム、ローリエ",
+    storage:"密閉・遮光で常温。香りが強いので単独容器で、半年〜1年を目安に。",
+    access:"△ 専門店・通販向き：スパイス専門店や通販で。スーパーのハーブ棚では、まず見かけません。",
+    sub:"タイムとマジョラムを半量ずつ混ぜると、香りの方向が近い代用になります。ペッパリーな刺激だけ寄せたいときは、黒こしょうをほんの少々足すと雰囲気が近づきます。",
+    mania:"南フランスのハーブミックス「エルブ・ド・プロヴァンス」の伝統的な構成員の一つ。古代ローマ時代から料理の風味付けに使われていたハーブの一つ。親戚のウィンターセイボリー（Satureja montana）は多年草で、香りがもっと強く苦みもありますが、この項目で扱うのはサマーセイボリーのほうです。市販品には種が明記されていないものもあり、その場合はどちらの種か断定せずに選びます。"
+  },
+  {
+    id:"moringa", no:"H20", name:"モリンガ", en:"Moringa / Drumstick Tree", alias:"モリンガ ワサビノキ マルンガイ Moringa Drumstick Tree",
+    latin:"Moringa oleifera（ワサビノキ科）",
+    img:"assets/moringa.webp", alt:"木の板に広げたモリンガの生葉の枝と、乾燥刻み葉の小皿",
+    cat:["herb"], catLabel:"リーフ（乾燥／粉末）", herb:true,
+    herbNote:"🌿 ハーブ枠：インド原産の木の葉です。葉を食べるハーブとして、乾燥リーフとパウダーで収録しています。",
+    flavor:"葉はほんのりした青みとやさしい苦みのある、素朴な葉物野菜の味。パウダーは鮮やかな緑で、抹茶に似た色合いながら香りはもっと土っぽく穏やかです。",
+    heat:0, aroma:1,
+    trivia:"和名は「ワサビノキ」。根にワサビのような辛味があることが名前の由来とされます。属名の Moringa は、タミル語の murungai（ねじれた莢）から。",
+    origin:"インド北西部（ヒマラヤ山脈南麓）", part:"葉（若い莢や種子も食べられます）", form:"乾燥リーフ（刻み）／パウダー",
+    component:"葉にはたんぱく質やビタミン、ミネラルなどが含まれ、各地で食材として利用されています。この項目で扱うのは葉で、根や樹皮、濃縮した抽出物は、葉とは性質の違うものとして区別します。",
+    uses:["フィリピンのチノラ（鶏肉と青パパイヤのスープ）に葉を加えて", "スープや味噌汁に、刻み葉をそのままパラリと", "パウダーをお湯で溶いてお茶のように、スムージーやヨーグルトにも"],
+    boxA:"乾燥リーフ（刻み）", seedText:"汁物にそのまま入れられる手軽さが魅力。青みが少し残るので、緑を足したいスープに。",
+    boxB:"パウダー", powderText:"溶かして使う形。色は鮮やかな緑ですが、熱を通しすぎると色がくすむので、仕上げに加えるのがきれいです。",
+    pairing:"鶏肉、青パパイヤ、ココナッツミルク、生姜、魚のスープ",
+    storage:"密閉・遮光で常温。パウダーは湿気を吸いやすいので、使う分だけ取り出して。",
+    access:"○ 健康食品店・通販で見つけやすい：刻みとパウダーの形があります。スーパーでは置いていない店も多いので、通販が確実です。",
+    sub:"葉物の感じだけなら、ほうれん草やモロヘイヤで食感は寄せられます（風味は別物）。パウダーの緑色だけ借りるなら抹茶少量でも。どちらも「代用」と分かる形で。",
+    mania:"フィリピンでは「マルンガイ」と呼ばれ、家庭の庭先に植えられるほど身近な葉物。インドでは若い莢（細長い姿から英語で\"ドラムスティック\"）をサンバルなどのカレーに入れます。種子から採れる油は「ベン油」と呼ばれ、香料の溶剤や精密機械の潤滑にも使われてきたとされます。一本の木の、葉・莢・種・油まで使い切る植物です。"
   }
 ];
 
@@ -8941,9 +9044,10 @@ var BOTTLE_COLOR = {
   mahleb:"#C9B18A", anardana:"#7A2E35", kasurimethi:"#7C9A4E", garlic:"#EFE6D8",
   urfa:"#5E2320", tasmanian:"#3A3040", qinghuajiao:"#7A9A3F", pimenton:"#B23A1F",
   aoyuzu:"#9DBE4E", aotogarashi:"#58A83C", cubeb:"#4A3A2C", lemonmyrtle:"#8FA86B",
-  wattleseed:"#6B4A2A", mastic:"#EFE3C2", blackcumin:"#3A3230", mace:"#C4502A", celeryseed:"#8A7A4A", cacaonib:"#4A2E1E", goraka:"#3E2A1C", holybasil:"#5E8F4A"
+  wattleseed:"#6B4A2A", mastic:"#EFE3C2", blackcumin:"#3A3230", mace:"#C4502A", celeryseed:"#8A7A4A", cacaonib:"#4A2E1E", goraka:"#3E2A1C", holybasil:"#5E8F4A",
+  hempseed:"#E2D3B3", colanut:"#6B4226", basilseed:"#23201D", savory:"#7A8F5A", moringa:"#5E9A4A"
 };
-/* 瓶ラベル用の絵文字マップ（全100種） */
+/* 瓶ラベル用の絵文字マップ（全105種） */
 var SPICE_EMOJI = {
   cumin:"🫘", chili:"🌶️", turmeric:"🟠", coriander:"🌱", cardamom:"🫛",
   cinnamon:"🪵", clove:"🌰", pepper:"⚫", staranise:"⭐", mustard:"🌻",
@@ -8963,7 +9067,8 @@ var SPICE_EMOJI = {
   pandan:"🌴", mitsuba:"☘️", konome:"🌱", thaibasil:"🌿", rosepetal:"🌹",
   mahleb:"🍒", anardana:"🫐", kasurimethi:"🍃", garlic:"🧄", urfa:"🟣",
   tasmanian:"🏔️", qinghuajiao:"🟢", pimenton:"🔥", aoyuzu:"🍋", aotogarashi:"🌶️",
-  cubeb:"⚫", lemonmyrtle:"🌿", wattleseed:"☕", mastic:"💧", blackcumin:"🖤", mace:"🪸", celeryseed:"🥬", cacaonib:"🍫", goraka:"🟤", holybasil:"🌿"
+  cubeb:"⚫", lemonmyrtle:"🌿", wattleseed:"☕", mastic:"💧", blackcumin:"🖤", mace:"🪸", celeryseed:"🥬", cacaonib:"🍫", goraka:"🟤", holybasil:"🌿",
+  hempseed:"🥜", colanut:"🟤", basilseed:"🫧", savory:"🌿", moringa:"🍃"
 };
 
 function loadIdSet(key){
@@ -9502,7 +9607,7 @@ refreshShelfUI();
           q: "シナモン、クローブ、ナツメグを混ぜたような香りがする、ジャマイカ原産の「1種類だけ」のスパイスは？",
           exp: "オールスパイスはジャマイカ原産の、単一の果実からなるスパイス。3つのスパイスが混ざったような香りから名付けられました。ブレンドではなく1種類、というのがマニアックなポイント。ジャークチキンに欠かせません。" },
         /* 第8版で追加した14問（名前当て）。知識IDは spice-name 形式で、復習文は REVIEW_TEXT 側に持つ。
-           ※追加14問を含むクイズ関連エントリ（45種）は、最新100種図鑑の個別エントリと照合済み（2026-11-30）。図鑑全100種の照合ではない。 */
+           ※追加14問を含むクイズ関連エントリ（45種）は、最新100種図鑑の個別エントリと照合済み（2026-11-30）。図鑑全105種の照合ではない。 */
         { id: "vanilla-name", spice: "vanilla", kind: "香り", format: "identify", choices: ["vanilla", "rosemary", "blackpepper"],
           q: "ランの仲間の果実のさや。甘く濃厚な香りで、アイスクリームや世界中のデザートの土台になるスパイスは？",
           exp: "バニラはランの仲間の果実（鞘）。花が咲いてから実が育つまで約9か月、収穫後の発酵・乾燥にも数か月かかる、手間のかたまりのようなスパイスです。主産地はマダガスカルです。" },
