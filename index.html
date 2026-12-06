@@ -504,6 +504,26 @@ section{padding:44px 0 6px}
 }
 @media (max-width:900px){.recipe-grid.thumbs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.recipe-grid.thumbs{grid-template-columns:repeat(2,1fr); gap:12px} .recipe-thumb .rt-cat{padding:8px 12px 0} .recipe-thumb .rt-name{font-size:14.5px; padding:2px 12px 12px} .recipe-thumb .rt-open{padding:0 12px 11px}}
+/* ===== Recipe photo focus controls | Preview-only, 2026-12-07 =====
+   Preserve the current crop design: thumbs 16:10, detail 16:7.6, both cover.
+   For a NEW recipe needing adjustment, specify only its position here:
+     .recipe-thumb[data-recipe="recipe-example"] { --recipe-thumb-focus: 50% 40%; }
+     #recipeModal #recipe-example { --recipe-detail-focus: 50% 35%; }
+   Percentages describe the image point kept aligned in its frame.
+   Defaults (50% 50%) exactly reproduce the current centered crops.
+   Different photos are already supported by existing independent <img src>
+   in the thumbnail and article; no JS or new assets required by this feature.
+   DO NOT use contain: a consistent, full-bleed card/detail crop is intentional.
+*/
+.recipe-thumb .rt-photo img{
+  object-position:var(--recipe-thumb-focus, 50% 50%);
+}
+#recipeModal .recipe .r-photo img{
+  object-position:var(--recipe-detail-focus, 50% 50%);
+}
+/* Recipe-specific overrides: add only after reviewing the crop in Preview.
+   No overrides yet: existing 64 dishes keep their exact current appearance. */
+/* ===== End recipe photo focus controls ===== */
 /* レシピ詳細ポップアップ（記事そのものをダイアログ内へ移動して表示） */
 #recipeModal .modal{position:relative}
 #recipeModal .recipe{border:none; border-radius:0; box-shadow:none}
