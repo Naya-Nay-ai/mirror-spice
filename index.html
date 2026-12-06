@@ -19,11 +19,11 @@ try{ if(location.hash === "#gate") history.replaceState(null, "", location.pathn
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF6E9" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#211511" />
 <title>スパイス図鑑 | MIRROR SPICE</title>
-<meta name="description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta name="description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ64品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MIRROR SPICE" />
 <meta property="og:title" content="スパイス図鑑 | MIRROR SPICE" />
-<meta property="og:description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta property="og:description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ64品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta property="og:url" content="https://mirror-spice.vercel.app" />
 <meta property="og:image" content="https://mirror-spice.vercel.app/assets/illust-friends.webp" />
 <meta property="og:image:width" content="1920" />
@@ -31,7 +31,7 @@ try{ if(location.hash === "#gate") history.replaceState(null, "", location.pathn
 <meta property="og:image:alt" content="笑顔のスパイスキャラクターたちが並んだ MIRROR SPICE のイラスト" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="スパイス図鑑 | MIRROR SPICE" />
-<meta name="twitter:description" content="スパイスとハーブ全100種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ60品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
+<meta name="twitter:description" content="スパイスとハーブ全105種の図鑑、マニア図解、実験ノート、ブレンド13種、レシピ64品を収めた、ちょっとマニアックなスパイス図鑑。MIRROR ROOM の MIRROR SPICE。" />
 <meta name="twitter:image" content="https://mirror-spice.vercel.app/assets/illust-friends.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -509,6 +509,26 @@ html.spice-page-switch .page-section.active{animation:pageIn .28s ease}
 }
 @media (max-width:900px){.recipe-grid.thumbs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.recipe-grid.thumbs{grid-template-columns:repeat(2,1fr); gap:12px} .recipe-thumb .rt-cat{padding:8px 12px 0} .recipe-thumb .rt-name{font-size:14.5px; padding:2px 12px 12px} .recipe-thumb .rt-open{padding:0 12px 11px}}
+/* ===== Recipe photo focus controls | Preview-only, 2026-12-07 =====
+   Preserve the current crop design: thumbs 16:10, detail 16:7.6, both cover.
+   For a NEW recipe needing adjustment, specify only its position here:
+     .recipe-thumb[data-recipe="recipe-example"] { --recipe-thumb-focus: 50% 40%; }
+     #recipeModal #recipe-example { --recipe-detail-focus: 50% 35%; }
+   Percentages describe the image point kept aligned in its frame.
+   Defaults (50% 50%) exactly reproduce the current centered crops.
+   Different photos are already supported by existing independent <img src>
+   in the thumbnail and article; no JS or new assets required by this feature.
+   DO NOT use contain: a consistent, full-bleed card/detail crop is intentional.
+*/
+.recipe-thumb .rt-photo img{
+  object-position:var(--recipe-thumb-focus, 50% 50%);
+}
+#recipeModal .recipe .r-photo img{
+  object-position:var(--recipe-detail-focus, 50% 50%);
+}
+/* Recipe-specific overrides: add only after reviewing the crop in Preview.
+   No overrides yet: existing 64 dishes keep their exact current appearance. */
+/* ===== End recipe photo focus controls ===== */
 /* レシピ詳細ポップアップ（記事そのものをダイアログ内へ移動して表示） */
 #recipeModal .modal{position:relative}
 #recipeModal .recipe{border:none; border-radius:0; box-shadow:none}
@@ -1123,12 +1143,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
   <nav class="page-nav" aria-label="ページを選ぶ">
     <span class="page-nav-label">まずは入口マップから ― 行きたい場所をタップすると、そのページに飛びます</span>
     <button class="page-btn on" type="button" data-page="gate" aria-current="page"><span class="pb-no">MAP</span>入口マップ</button>
-    <button class="page-btn" type="button" data-page="zukan"><span class="pb-no">No.01</span>スパイス図鑑<span class="pb-count">全100種</span></button>
+    <button class="page-btn" type="button" data-page="zukan"><span class="pb-no">No.01</span>スパイス図鑑<span class="pb-count">全105種</span></button>
     <button class="page-btn" type="button" data-page="charts"><span class="pb-no">No.02</span>マニア図解<span class="pb-count">8点</span></button>
     <button class="page-btn" type="button" data-page="lab"><span class="pb-no">No.03</span>実験ノート</button>
     <button class="page-btn" type="button" data-page="blend"><span class="pb-no">No.04</span>ブレンド<span class="pb-count">13種</span></button>
-    <button class="page-btn" type="button" data-page="recipes"><span class="pb-no">No.05</span>レシピ<span class="pb-count">60品＋ちょい足し</span></button>
-    <button class="page-btn" type="button" data-page="shelf"><span class="pb-no">No.06</span>私の棚<span class="pb-count" id="shelfNavCount">0/100</span></button>
+    <button class="page-btn" type="button" data-page="recipes"><span class="pb-no">No.05</span>レシピ<span class="pb-count">64品＋ちょい足し</span></button>
+    <button class="page-btn" type="button" data-page="shelf"><span class="pb-no">No.06</span>私の棚<span class="pb-count" id="shelfNavCount">0/105</span></button>
     <button class="page-btn" type="button" data-page="winter"><span class="pb-no">Special</span>❄️ 冬のスパイス特集</button>
     <button class="page-btn" type="button" data-page="shindan"><span class="pb-no">Game</span>🔮 スパイス診断</button>
     <button class="page-btn" type="button" data-page="minilab"><span class="pb-no">Game</span>🧪 SPICE MINI LAB<span class="pb-count">今日の3問</span></button>
@@ -1193,7 +1213,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <circle class="pin" cx="150" cy="138" r="33" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="1.8"/>
           <text class="pin-emoji" x="150" y="151" text-anchor="middle" aria-hidden="true">📖</text>
           <text x="150" y="204" text-anchor="middle" font-size="16" font-weight="900" fill="var(--ink)">スパイス図鑑の森</text>
-          <text x="150" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">全100種 ・ No.01</text>
+          <text x="150" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">全105種 ・ No.01</text>
         </g>
         <!-- Charts -->
         <g class="map-node" data-goto="charts" tabindex="0" role="link" aria-label="マニア図解へ行く">
@@ -1234,7 +1254,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <circle class="pin" cx="566" cy="392" r="33" fill="var(--green-soft)" stroke="var(--ink)" stroke-width="1.8"/>
           <text class="pin-emoji" x="566" y="405" text-anchor="middle" aria-hidden="true">🍛</text>
           <text x="566" y="458" text-anchor="middle" font-size="16" font-weight="900" fill="var(--ink)">レシピ食堂</text>
-          <text x="566" y="476" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">完成料理 60品 ・ No.05</text>
+          <text x="566" y="476" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">完成料理 64品 ・ No.05</text>
         </g>
       </svg>
       <div class="map-legend"><span>点線はおすすめの歩き方：</span><span>入口 → 図鑑の森 → 実験キッチン → 図解の丘／市場／食堂へ</span></div>
@@ -1246,7 +1266,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="d-icon" style="background:var(--yellow-soft)" aria-hidden="true">📖</span>
         <h3>スパイス図鑑<span class="en">Library</span></h3>
         <p>スパイス、🌿ハーブ、和スパイスを1種ずつ観察。検索とカテゴリ絞り込み、カードタップで学名・成分・使い分けまで開けます。</p>
-        <span class="d-count">100種収録（No.01〜82＋🌿H1〜H18）</span><span class="d-go">図鑑の森へ行く →</span>
+        <span class="d-count">105種収録（No.01〜85＋🌿H1〜H20）</span><span class="d-go">図鑑の森へ行く →</span>
       </button>
       <button class="dest-card" type="button" data-goto="charts">
         <span class="d-no">No.02 ― Hill</span>
@@ -1273,8 +1293,8 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="d-no">No.05 ― Diner</span>
         <span class="d-icon" style="background:var(--green-soft)" aria-hidden="true">🍛</span>
         <h3>レシピ<span class="en">Recipes</span></h3>
-        <p>ひよこ豆カレー、麻婆豆腐、ルーローハン風、グリーンカレー、ビリヤニ、ガンボ、ルンダン、オポールアヤム、ソトアヤム、カルボナード・フラマンド、ジャークチキン、チャイ、フルーツチャート、ツレキなど。図鑑のスパイスで作る完成料理60品と、ちょい足しミニコーナー。<br>主菜、スープ、ごはんもの、パン、デザートまでそろいます。「ティムールのポークソテー」も収録。</p>
-        <span class="d-count">レシピ 60品 ＋ ちょい足し11</span><span class="d-go">レシピ食堂へ行く →</span>
+        <p>ひよこ豆カレー、麻婆豆腐、ルーローハン風、グリーンカレー、ビリヤニ、ガンボ、ルンダン、オポールアヤム、ソトアヤム、カルボナード・フラマンド、ジャークチキン、チャイ、フルーツチャート、ツレキなど。図鑑のスパイスで作る完成料理64品と、ちょい足しミニコーナー。<br>主菜、スープ、ごはんもの、パン、デザートまでそろいます。「ティムールのポークソテー」も収録。</p>
+        <span class="d-count">レシピ 64品 ＋ ちょい足し11</span><span class="d-go">レシピ食堂へ行く →</span>
       </button>
       <button class="dest-card" type="button" data-goto="shelf">
         <span class="d-no">No.06 ― Shelf</span>
@@ -1309,7 +1329,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="d-icon" style="background:var(--red-soft)" aria-hidden="true">✨</span>
         <h3>今日のスパイス<span class="en">Random</span></h3>
         <p>行き先に迷ったら、ランダムで1種引くおみくじ。知らないスパイスとの出会いがここから始まります。</p>
-        <span class="d-count">100種から1種</span><span class="d-go">今日のスパイスを引く →</span>
+        <span class="d-count">105種から1種</span><span class="d-go">今日のスパイスを引く →</span>
       </button>
     </div>
   </section>
@@ -1368,7 +1388,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
 
       <article class="fig-card wide">
         <h3>① 辛さ × 香り ポジショニングマップ <span class="en">Heat × Aroma Map</span></h3>
-        <svg class="chart" viewBox="0 0 720 470" role="img" aria-label="スパイス・ハーブ・和スパイス全100種を辛さと香りの強さで配置した散布図">
+        <svg class="chart" viewBox="0 0 720 470" role="img" aria-label="スパイス・ハーブ・和スパイス全105種を辛さと香りの強さで配置した散布図">
           <rect x="90" y="30" width="550" height="185" fill="var(--pink-soft)" opacity=".55"/>
           <rect x="90" y="215" width="275" height="185" fill="var(--yellow-soft)" opacity=".5"/>
           <text class="quadrant" x="628" y="52" text-anchor="end">辛くて、香りも主役級</text>
@@ -1489,8 +1509,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <g class="plot-dot" data-plot="cacaonib"><circle cx="195" cy="215" r="15" fill="var(--brown)"/><text x="195" y="220" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFDF8">81</text></g>
           <g class="plot-dot" data-plot="goraka"><circle cx="205" cy="330" r="15" fill="var(--red)"/><text x="205" y="335" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFDF8">82</text></g>
           <g class="plot-dot" data-plot="holybasil"><circle cx="198" cy="92" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="198" y="96" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H18</text><text x="211" y="82" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="savory"><circle cx="282" cy="198" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="282" y="202" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H19</text><text x="295" y="188" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="moringa"><circle cx="100" cy="378" r="14" fill="var(--green)" stroke="#FFFDF8" stroke-width="2"/><text x="100" y="382" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFDF8">H20</text><text x="113" y="368" font-size="11" aria-hidden="true">🌿</text></g>
+          <g class="plot-dot" data-plot="hempseed"><circle cx="190" cy="368" r="17" fill="var(--brown)"/><text x="190" y="373" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">83</text></g>
+          <g class="plot-dot" data-plot="colanut"><circle cx="278" cy="355" r="17" fill="var(--brown)"/><text x="278" y="360" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">84</text></g>
+          <g class="plot-dot" data-plot="basilseed"><circle cx="152" cy="383" r="17" fill="var(--ink2)"/><text x="152" y="388" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFDF8">85</text></g>
         </svg>
-        <p class="fig-note">番号は図鑑カードの No. と同じ。点の位置は目安です。<br>左上に集まるのは「辛くないけど香りで主役を張る」組、右端の 02 チリだけが辛さ突出型です。<br>40 バニラと 47 トンカビーンは左上の「甘い香り最強」ゾーン、41 スマックと 44 アナトーは辛さゼロの色・酸味チーム、46 アレッポペッパーは中辛ゾーン、50 マーガオは 39 ティムールの近くで柑橘組にいます。51 生姜は、辛さ控えめ・香りしっかりの真ん中あたりです。<br>🌿マークのハーブ（H1〜H18）はどれも辛さゼロなので左側に集まり、H1 バジルと H2 パクチーは香りの主役ゾーン、H8 パセリは控えめな土台ゾーンにいます。<br>52 わさびと55 和からしは「鼻に抜ける辛さ」組として右寄り、59 ピパーチは31 ヒハツの近く、54 ゆずと58 月桃は柑橘と清涼感の香り組にいます。60 グリーンペッパーは08 ブラックペッパーと同系の中段に、62 コチュカルは中辛ゾーンに、61 ケッパーと63 ハイビスカスは辛さゼロの酸味組にいます。H16 タイバジルは H1 スイートバジルの近くでアニス系の香り組に、H17 ローズペタルは甘いフローラルの香り組に、64 マハレブは甘い香りのゾーンに、65 アナルダナは 41 スマックや 25 タマリンドと並ぶ酸味組にいます。66 カスリメティは 11 フェヌグリーク（種）と同じ植物の葉の乾燥品で、辛さゼロ・香り中くらいの左側にいます。70 青花椒は 17 花椒・39 ティムールのそばの「痺れ＋柑橘」組に、71 ピメントンは 12 パプリカの親戚として中段の燻製ゾーンにいます。72 青ゆずは 54 ゆずの隣の柑橘ゾーンに、73 青唐辛子は 02 チリへ続く「生の辛さ」ゾーンにいます。79 メースは 21 ナツメグと同じ実の外側（仮種皮）で甘い香りのゾーンに、80 セロリシードはセリ科シードの仲間として左側の香り中くらいの高さにいます。81 カカオニブは辛さゼロのチョコの香りの組、82 ゴラカは 25 タマリンドや 65 アナルダナと並ぶ酸味組です。🌿H18 ホーリーバジルは H16 タイバジルの近くで、クローブ寄りの香り組にいます。<br>なお、ペッパーの話をひとつ：08 ブラックペッパー／35 ホワイトペッパー／60 グリーンペッパーは、全部おなじ植物 Piper nigrum の実で、収穫時期と加工の違いだけの三兄弟です（マップでも中段に並んでいます）。一方 52 わさびはアブラナ科の別植物で、辛さの成分もピペリンではなくアリルイソチオシアネート——「ペッパー」ではありません。</p>
+        <p class="fig-note">番号は図鑑カードの No. と同じ。点の位置は目安です。<br>左上に集まるのは「辛くないけど香りで主役を張る」組、右端の 02 チリだけが辛さ突出型です。<br>40 バニラと 47 トンカビーンは左上の「甘い香り最強」ゾーン、41 スマックと 44 アナトーは辛さゼロの色・酸味チーム、46 アレッポペッパーは中辛ゾーン、50 マーガオは 39 ティムールの近くで柑橘組にいます。51 生姜は、辛さ控えめ・香りしっかりの真ん中あたりです。<br>🌿マークのハーブ（H1〜H20）はどれも辛さゼロなので左側に集まり、H1 バジルと H2 パクチーは香りの主役ゾーン、H8 パセリは控えめな土台ゾーンにいます。<br>52 わさびと55 和からしは「鼻に抜ける辛さ」組として右寄り、59 ピパーチは31 ヒハツの近く、54 ゆずと58 月桃は柑橘と清涼感の香り組にいます。60 グリーンペッパーは08 ブラックペッパーと同系の中段に、62 コチュカルは中辛ゾーンに、61 ケッパーと63 ハイビスカスは辛さゼロの酸味組にいます。H16 タイバジルは H1 スイートバジルの近くでアニス系の香り組に、H17 ローズペタルは甘いフローラルの香り組に、64 マハレブは甘い香りのゾーンに、65 アナルダナは 41 スマックや 25 タマリンドと並ぶ酸味組にいます。66 カスリメティは 11 フェヌグリーク（種）と同じ植物の葉の乾燥品で、辛さゼロ・香り中くらいの左側にいます。70 青花椒は 17 花椒・39 ティムールのそばの「痺れ＋柑橘」組に、71 ピメントンは 12 パプリカの親戚として中段の燻製ゾーンにいます。72 青ゆずは 54 ゆずの隣の柑橘ゾーンに、73 青唐辛子は 02 チリへ続く「生の辛さ」ゾーンにいます。79 メースは 21 ナツメグと同じ実の外側（仮種皮）で甘い香りのゾーンに、80 セロリシードはセリ科シードの仲間として左側の香り中くらいの高さにいます。81 カカオニブは辛さゼロのチョコの香りの組、82 ゴラカは 25 タマリンドや 65 アナルダナと並ぶ酸味組です。🌿H18 ホーリーバジルは H16 タイバジルの近くで、クローブ寄りの香り組にいます。<br>なお、ペッパーの話をひとつ：08 ブラックペッパー／35 ホワイトペッパー／60 グリーンペッパーは、全部おなじ植物 Piper nigrum の実で、収穫時期と加工の違いだけの三兄弟です（マップでも中段に並んでいます）。一方 52 わさびはアブラナ科の別植物で、辛さの成分もピペリンではなくアリルイソチオシアネート——「ペッパー」ではありません。</p>
       </article>
 
       <article class="fig-card wide">
@@ -1538,9 +1563,9 @@ html[data-spice-photos="off"] .blend-photo{display:none}
           <g class="node" data-plot="tonka"><circle cx="462" cy="402" r="26" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="462" y="406" text-anchor="middle" font-size="9.5" font-weight="900" fill="var(--ink)">トンカビーン</text></g>
           <g class="node" data-plot="sumac"><circle cx="82" cy="318" r="25" fill="var(--red-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="82" y="323" text-anchor="middle" font-size="11" font-weight="900" fill="var(--ink)">スマック</text></g>
           <g class="node" data-plot="tamarind"><circle cx="48" cy="130" r="25" fill="var(--pink-soft)" stroke="var(--ink)" stroke-width="1.6"/><text x="48" y="134" text-anchor="middle" font-size="10.5" font-weight="900" fill="var(--ink)">タマリンド</text></g>
-          <text x="14" y="422" font-size="11" font-weight="700" fill="var(--ink3)">※代表的な相性の抜粋です（全100種の全組み合わせではありません）</text>
+          <text x="14" y="422" font-size="11" font-weight="700" fill="var(--ink3)">※代表的な相性の抜粋です（全105種の全組み合わせではありません）</text>
         </svg>
-        <p class="fig-note">実線はクミンを中心とした定番の組み合わせ、ピンクの破線は特別な関係：ターメリック×ペッパーは吸収率の相乗効果コンビ、チリ×スターアニスとスターアニス×カルダモンは煮込みとチャイで重なる甘い香りのライン、カルダモン×シナモンは甘い香り同士の鉄板ペアです。緑の細線は、痺れ・甘い香り・酸味の相性です：花椒・ティムール・山椒の「痺れ三兄弟」はチリと組んで麻×辣に、バニラとトンカビーンはカルダモンやシナモンと重なる甘い香りのライン、スマックとタマリンドはクミンにつながる酸味のラインです。<br>このマップは100種すべての組み合わせではなく、代表的な相性を抜粋したものです。丸をタップすると、そのスパイスの図鑑詳細が開きます。</p>
+        <p class="fig-note">実線はクミンを中心とした定番の組み合わせ、ピンクの破線は特別な関係：ターメリック×ペッパーは吸収率の相乗効果コンビ、チリ×スターアニスとスターアニス×カルダモンは煮込みとチャイで重なる甘い香りのライン、カルダモン×シナモンは甘い香り同士の鉄板ペアです。緑の細線は、痺れ・甘い香り・酸味の相性です：花椒・ティムール・山椒の「痺れ三兄弟」はチリと組んで麻×辣に、バニラとトンカビーンはカルダモンやシナモンと重なる甘い香りのライン、スマックとタマリンドはクミンにつながる酸味のラインです。<br>このマップは105種すべての組み合わせではなく、代表的な相性を抜粋したものです。丸をタップすると、そのスパイスの図鑑詳細が開きます。</p>
       </article>
 
       <article class="fig-card wide">
@@ -2207,7 +2232,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
       <span class="no">No.05</span>
       <h2>図鑑のスパイスで作る、簡単レシピ</h2>
       <svg class="squig" width="180" height="10" viewBox="0 0 180 10" fill="none"><path d="M2 6 Q 14 1, 26 6 T 50 6 T 74 6 T 98 6 T 122 6 T 146 6 T 170 6" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round"/></svg>
-      <p>図鑑に載っているスパイスとハーブで作れる60品。<br>一覧は写真と料理名だけのサムネイルになっていて、タップすると材料と作り方がポップアップで開きます。<br>まず「基本のスパイスカレー」で土台を覚えると、ほかのレシピもぐっと作りやすくなります。「ティムールのポークソテー」もそのひとつです。<br>主菜（ガンボ、ルンダン、オポールアヤム、カルボナード・フラマンド、ジャークチキン、ファラフェル＋タヒーナなど）、スープ（ソトアヤム、トムカー風ココナッツスープなど）、ごはんもの（ケイジャンジャンバラヤなど）、パン（ツレキ、アジョワンのパラタ）、軽食のフルーツチャートに、デザート9品（ライスプディング、パンナコッタ、チョコムース、パンダンシフォンケーキ、スパイスパウンドケーキ、クレームブリュレ、レモンポピーシードケーキ、型抜きジンジャークッキー、スパイスアイス）もあります。<br>ページの最後には、今日の料理にひとつまみ足すだけの「ちょい足しミニコーナー」もあります。<br>ポップアップの中のスパイス名のチップをタップすると、そのスパイスの詳細も開きます。<br>下の検索窓では、料理名はもちろん、「ガランガル」のようなスパイス名や「ココナッツミルク」のような材料からも探せます。</p>
+      <p>図鑑に載っているスパイスとハーブで作れる64品。<br>一覧は写真と料理名だけのサムネイルになっていて、タップすると材料と作り方がポップアップで開きます。<br>まず「基本のスパイスカレー」で土台を覚えると、ほかのレシピもぐっと作りやすくなります。「ティムールのポークソテー」もそのひとつです。<br>主菜（ガンボ、ルンダン、オポールアヤム、カルボナード・フラマンド、ジャークチキン、ファラフェル＋タヒーナなど）、スープ（ソトアヤム、トムカー風ココナッツスープなど）、ごはんもの（ケイジャンジャンバラヤなど）、パン（ツレキ、アジョワンのパラタ）、軽食のフルーツチャートに、デザート9品（ライスプディング、パンナコッタ、チョコムース、パンダンシフォンケーキ、スパイスパウンドケーキ、クレームブリュレ、レモンポピーシードケーキ、型抜きジンジャークッキー、スパイスアイス）もあります。<br>ページの最後には、今日の料理にひとつまみ足すだけの「ちょい足しミニコーナー」もあります。<br>ポップアップの中のスパイス名のチップをタップすると、そのスパイスの詳細も開きます。<br>下の検索窓では、料理名はもちろん、「ガランガル」のようなスパイス名や「ココナッツミルク」のような材料からも探せます。</p>
     </div>
 
     <div class="recipe-search-row">
@@ -2220,7 +2245,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
     <p class="shelf-note" id="recipeSearchEmpty" hidden>その言葉では見つかりませんでした。料理名の一部や、スパイス名・材料の名前で試してみてください。</p>
 
     <div class="shelf-filterbar" role="group" aria-label="レシピの表示切り替え">
-      <button class="pill on" type="button" id="bmFilterAll">ぜんぶ（60品）</button>
+      <button class="pill on" type="button" id="bmFilterAll">ぜんぶ（64品）</button>
       <button class="pill" type="button" id="bmFilterOnly">🔖 しおりだけ</button>
       <span class="shelf-filter-count" id="bmFilterCount"></span>
     </div>
@@ -2586,6 +2611,30 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         <span class="rt-photo"><img src="assets/img-d08c21712c018073.jpg" alt="" width="800" height="533" loading="lazy" decoding="async" /></span>
         <span class="rt-cat">インドネシアの澄んだスープ ・ 主菜</span>
         <span class="rt-name">インドネシア風 牛肉のスパイススープ</span>
+        <span class="rt-open">レシピを開く →</span>
+      </button>
+      <button type="button" class="recipe-thumb" data-recipe="recipe-german-beans" aria-label="ドイツ風いんげんのバター煮のレシピを開く">
+        <span class="rt-photo"><img src="assets/recipe-german-beans.webp" alt="" width="800" height="533" loading="lazy" decoding="async" /></span>
+        <span class="rt-cat">ドイツの家庭料理 ・ 副菜</span>
+        <span class="rt-name">ドイツ風いんげんのバター煮</span>
+        <span class="rt-open">レシピを開く →</span>
+      </button>
+      <button type="button" class="recipe-thumb" data-recipe="recipe-hemp-onigiri" aria-label="麻の実とごまの香ばしおにぎりのレシピを開く">
+        <span class="rt-photo"><img src="assets/recipe-hemp-onigiri.webp" alt="" width="800" height="533" loading="lazy" decoding="async" /></span>
+        <span class="rt-cat">ヘンプシード主役 ・ 軽食</span>
+        <span class="rt-name">麻の実とごまの香ばしおにぎり</span>
+        <span class="rt-open">レシピを開く →</span>
+      </button>
+      <button type="button" class="recipe-thumb" data-recipe="recipe-chicken-tinola" aria-label="フィリピンのチキン・ティノーラのレシピを開く">
+        <span class="rt-photo"><img src="assets/recipe-chicken-tinola.webp" alt="" width="800" height="533" loading="lazy" decoding="async" /></span>
+        <span class="rt-cat">フィリピンの澄んだ鶏スープ ・ スープ</span>
+        <span class="rt-name">フィリピンのチキン・ティノーラ</span>
+        <span class="rt-open">レシピを開く →</span>
+      </button>
+      <button type="button" class="recipe-thumb" data-recipe="recipe-rose-falooda" aria-label="ローズ・ファルーダのレシピを開く">
+        <span class="rt-photo"><img src="assets/recipe-rose-falooda.webp" alt="" width="800" height="533" loading="lazy" decoding="async" /></span>
+        <span class="rt-cat">インドの飲むデザート ・ 甘いもの</span>
+        <span class="rt-name">ローズ・ファルーダ</span>
         <span class="rt-open">レシピを開く →</span>
       </button>
 
@@ -4789,8 +4838,9 @@ html[data-spice-photos="off"] .blend-photo{display:none}
             <button class="chip spice" data-open="staranise" type="button">スターアニス</button>
             <button class="chip spice" data-open="vanilla" type="button">バニラ</button>
             <button class="chip spice" data-open="juniper" type="button">ジュニパーベリー</button>
+
           </div>
-          <p class="intro">温かみのあるスパイスと柑橘を黒糖で煮出して作る、手作りコーラの素です。コーラの「あの味」の正体は、実はシナモンやクローブ、柑橘の皮とバニラの重なり。市販のコーラとは別物の、香りが主役のシロップができあがります。<br>材料はスーパーでそろう顔ぶれだけ。コーラナッツは歴史的なコーラ飲料にも使われてきた材料。ジュニパーベリーは香りに奥行きを出すためのアレンジです。どちらも『あれば』の材料なので、気軽に作れます。できあがったシロップは割り方ひとつで3通りに楽しめます。</p>
+          <p class="intro">温かみのあるスパイスと柑橘を黒糖で煮出して作る、手作りコーラの素です。コーラの「あの味」の正体は、実はシナモンやクローブ、柑橘の皮とバニラの重なり。市販のコーラとは別物の、香りが主役のシロップができあがります。<br>材料はスーパーでそろう顔ぶれだけ。ジュニパーベリーは香りに奥行きを出すためのアレンジで、あれば加える材料です。もうひとつ、本来のコーラには「コーラナッツ」という実が使われていました。カフェインを含むため、このレシピには使用しません。詳しくは下の「コーラナッツについて」をどうぞ。できあがったシロップは割り方ひとつで3通りに楽しめます。</p>
           <h4>材料（シロップ約300〜400ml分）</h4>
           <ul class="ing">
             <li><span class="ing-name">水</span><span class="ing-amount"><b>400ml</b></span></li>
@@ -4802,13 +4852,12 @@ html[data-spice-photos="off"] .blend-photo{display:none}
             <li><span class="ing-name">レモン</span><span class="ing-amount"><b>1個（皮はむいて使い、果汁は大さじ2ほど）</b></span></li>
             <li><span class="ing-name"><button class="ing-link" type="button" data-open="vanilla">バニラビーンズ</button></span><span class="ing-amount"><b>1/2本（なければバニラエッセンス小さじ1/2でも可）</b></span></li>
             <li><span class="ing-name"><button class="ing-link" type="button" data-open="juniper">ジュニパーベリー</button></span><span class="ing-amount"><b>小さじ1（あれば・軽く潰す）</b></span></li>
-            <li><span class="ing-name">コーラナッツ</span><span class="ing-amount"><b>小さじ1（あれば・粉末）</b></span></li>
           </ul>
           <h4>作り方</h4>
           <ol class="steps">
             <li>下ごしらえをする。レモンはよく洗い、ピーラーや包丁で皮を薄くむく（白い部分が多いと苦みが出るので薄く）。果汁は大さじ2ほど搾っておく。カルダモンは包丁の腹で軽く潰して割れ目を入れ、バニラビーンズは縦に裂いて中身をこそげ、さやごと使う。</li>
             <li>鍋に水400mlと黒糖200gを入れて中火にかけ、かき混ぜながら黒糖を溶かす。</li>
-            <li>沸騰したら弱火に落とし、シナモンスティック、クローブ、カルダモン、スターアニス、レモンの皮、バニラを加える。ジュニパーベリーやコーラナッツがあればここで一緒に入れる。</li>
+            <li>沸騰したら弱火に落とし、シナモンスティック、クローブ、カルダモン、スターアニス、レモンの皮、バニラを加える。ジュニパーベリーがあればここで一緒に入れる。</li>
             <li>弱火で15分ほど、ふつふつと静かに煮出す。ぐらぐら沸かすと香りが飛ぶので、表面が小さく動く程度の火加減を保つこと。</li>
             <li>火を止めてレモン果汁を加え、そのまま粗熱が取れるまで置く。時間に余裕があれば蓋をして30分ほど置くと、香りがさらに馴染みます。</li>
             <li>清潔な茶こしやキッチンペーパーで漉し、熱湯消毒したガラス瓶に移す。完全に冷めたら冷蔵庫へ。冷蔵で約2週間を目安に使い切ってください。</li>
@@ -4819,6 +4868,9 @@ html[data-spice-photos="off"] .blend-photo{display:none}
             <li><b>ラテ割り：</b>温めた牛乳150mlにシロップ大さじ3を溶かす。チャイに近い飲み方で、スパイスの角がまろやかになり、バニラと黒糖のコクが前に出ます。冷たい牛乳で割るアイスラテ割りもおいしいです。</li>
             <li><b>お湯割り：</b>カップにシロップ大さじ3とお湯150mlを注ぐ。甘い香りがふわりと立ち上る、夜にちょうどいいホットドリンク。体の芯から温まります。</li>
           </ol>
+          <p class="var-note"><b>コーラナッツについて：</b>「コーラ」という名前の由来になった実で、歴史的なコーラ飲料にも使われてきました。カフェインを含み、種類や製品によって含有量が異なります。実を挽いた通常粉末と濃縮エキスでは濃度が違うため、このレシピでは使用量や使い方を案内していません。標準の作り方はコーラナッツなしです。歴史や特徴は下の関連スパイスから確認できます。</p>
+          <p class="var-note"><b>⚠ カフェインについて：</b>コーラナッツを加えたシロップにはカフェインが含まれます。子どもや妊娠中の方、カフェインに敏感な方は使用を避けるか、医療専門家に確認してください。コーラナッツを使用しない標準レシピでは、コーラナッツ由来のカフェインは加わりません。</p>
+          <p class="var-note"><b>関連スパイス（このレシピには使用しません）：</b> <button class="chip spice" data-open="colanut" type="button">コーラナッツ No.84 を見る</button></p>
           <p class="point"><b>使い分けのコツ：</b>レモンの皮は「香りの層」を作る大事な材料です。果汁だけでは酸味が立つだけですが、皮の精油分が入るとコーラらしい柑橘の厚みが出ます。逆に白い部分まで厚くむくと苦みが出るので、黄色い表面だけを薄くむくのがコツ。黒糖はコク担当、きび砂糖に替えると少しすっきりした仕上がりになります。</p>
           <p class="var-note"><b>アレンジ（ジュニパー多め）：</b>ジュニパーベリーを多めに（小さじ2〜大さじ1）入れるアレンジもおすすめです。ジュニパーを増やすと、ジンのボタニカルを思わせる森っぽい清涼感が出て、いつものコーラがぐっと大人びた顔に。まろやかなラテ割りともよく合います。スパイスの主役を入れ替える感覚で、量は少しずつ増やして好みのバランスを探してみてください。</p>
         </div>
@@ -5497,6 +5549,167 @@ html[data-spice-photos="off"] .blend-photo{display:none}
         </div>
       </article>
 
+      <article class="recipe" id="recipe-german-beans">
+        <div class="r-photo">
+          <img loading="lazy" decoding="async" src="assets/recipe-german-beans.webp" alt="さやいんげんと乾燥セイボリーをバターで蒸し煮にしたドイツ風の豆副菜。" />
+          <span class="r-badge">ドイツの家庭料理 ・ 副菜</span>
+        </div>
+        <div class="r-body">
+          <h3>ドイツ風いんげんのバター煮</h3>
+          <div class="r-meta">
+            <span class="chip"><span class="time-emoji" aria-hidden="true">⏰</span>下準備約10分＋調理約15分</span>
+            <span class="chip">2人分</span>
+            <span class="chip">セイボリーが主役の豆副菜</span>
+          </div>
+          <div class="r-meta">
+            <button class="chip spice" data-open="savory" type="button">セイボリー</button>
+          </div>
+          <p class="intro">セイボリーのドイツ語名は Bohnenkraut、「豆のハーブ」。その名のとおり、ドイツの家庭ではいんげん豆とセイボリーを合わせるのが定番で、ベーコンと一緒に炒め煮にする Speckbohnen（シュペックボーネン）が代表的な姿です。<br>このレシピは、バターで蒸し煮にしてセイボリーの香りを豆に移す、基本の形。乾燥セイボリーは「仕上げに振る」より、豆と一緒に加熱したほうが香りがなじむハーブです。煮はじめから一緒にフライパンに入れるのが、この料理のいちばんのポイント。ベーコンはあれば加える任意材料として、ドイツの代表形も紹介します。</p>
+          <h4>材料（2人分）</h4>
+          <ul class="ing">
+            <li><span class="ing-name">さやいんげん</span><span class="ing-amount"><b>250g</b></span></li>
+            <li><span class="ing-name">バター</span><span class="ing-amount"><b>20g</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="savory">セイボリー（乾燥リーフ）</button></span><span class="ing-amount"><b>小さじ1</b> （生の枝があれば2〜3本でも可）</span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ1/2ほど</b> （下茹で用は別に適量）</span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>大さじ3</b> （蒸し煮用。いんげんの茹で汁でも可）</span></li>
+            <li><span class="ing-name">ベーコン（ブロックまたは厚切り）</span><span class="ing-amount"><b>40g</b> （あれば。1cm幅に切る）</span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/4個</b> （あれば・ベーコンと一緒に。薄切り）</span></li>
+          </ul>
+          <h4>作り方</h4>
+          <ol class="steps">
+            <li>いんげんはヘタと筋を取り、長ければ半分に切る。塩を加えた熱湯で4〜5分、色よく茹でてざるに上げる（あとで蒸し煮にするので、ここでは少し硬めで止める）。</li>
+            <li>ベーコンを使う場合は、フライパンにベーコンを入れて中火で炒め、脂が出てきたら玉ねぎを加えて透き通るまで炒める。炒めたベーコンと玉ねぎは、脂をフライパンに残して取り出しておく。ベーコンなしの場合は、この工程を飛ばして工程3へ。</li>
+            <li>同じフライパンにバターを溶かし（ベーコンを炒めた場合は、残った脂も一緒に）、茹でたいんげん、水大さじ3、セイボリーを加える。乾燥リーフは指で軽く揉んでから入れると香りが立つ。</li>
+            <li>蓋をして弱めの中火で5分ほど蒸し煮にし、セイボリーの香りを豆に移す。途中で一度全体を返す。</li>
+            <li>蓋を外して水分を飛ばし、塩で味を調える。ベーコンを使った場合は、取り出しておいたベーコンと玉ねぎをフライパンに戻し入れて、全体を和える。器に盛って完成。</li>
+          </ol>
+          <p class="point"><b>セイボリーは「一緒に加熱」が基本：</b> 乾燥セイボリーは熱に強く、長く煮込む料理が得意なハーブです（項目の boxA 参照）。仕上げに振るだけだと香りが表面に残るので、豆と一緒に加熱してなじませるのがドイツ式。逆に生の葉は繊細なので、使う場合は仕上げ近くに加えてください。</p>
+          <p class="var-note"><b>代用とアレンジ：</b> セイボリーがなければ、タイムとマジョラムを半量ずつ混ぜると香りの方向が近い代用になります（項目の sub 欄参照）。ベーコン入りの Speckbohnen がドイツの代表形で、バターだけの形も現地では普通に作られています。どちらも「現地の一般的な調理法」の範囲で、独自アレンジではありません。冷凍いんげんでも作れます。その場合は下茹でを省き、解凍して水気を切ってから工程3へ。</p>
+        </div>
+      </article>
+      <article class="recipe" id="recipe-hemp-onigiri">
+        <div class="r-photo">
+          <img loading="lazy" decoding="async" src="assets/recipe-hemp-onigiri.webp" alt="麻の実のむき実を混ぜ込み、表面にもまぶした4個のおにぎり。" />
+          <span class="r-badge">ヘンプシード主役 ・ 軽食</span>
+        </div>
+        <div class="r-body">
+          <h3>麻の実とごまの香ばしおにぎり</h3>
+          <div class="r-meta">
+            <span class="chip"><span class="time-emoji" aria-hidden="true">⏰</span>下準備約5分＋調理約10分（炊飯時間は除く）</span>
+            <span class="chip">2人分（4個）</span>
+            <span class="chip">麻の実のコクが主役</span>
+          </div>
+          <div class="r-meta">
+            <button class="chip spice" data-open="hempseed" type="button">麻の実</button>
+            <button class="chip spice" data-open="goma" type="button">ごま</button>
+          </div>
+          <p class="intro">麻の実のむき実（ハーツ）は、ごまよりまろやかな、ナッツのようなコクのある実。国内の麻の実食品の現場では、このむき実をごはんに混ぜる「ヘンプおにぎり」が基本の食べ方として親しまれています。<br>麻の実は香りが穏やかなので、少量をパラリと混ぜただけでは存在感が消えてしまいます。このレシピでは、むき実をたっぷり80g使い、50gをごはんに混ぜ込み、残りの30gを表面にまぶす二段構えで、どこを食べても麻の実のコクが分かる設計にしました。ごまは炒って香りを立てる「香り付けの補助」です。</p>
+          <h4>材料（2人分）</h4>
+          <ul class="ing">
+            <li><span class="ing-name">米</span><span class="ing-amount"><b>1.5合</b></span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="hempseed">麻の実（むき実／ハーツ）</button></span><span class="ing-amount"><b>80g</b> （混ぜ込み用50g＋まぶし用30g）</span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="goma">白ごま</button></span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩</span><span class="ing-amount"><b>小さじ2/3ほど</b></span></li>
+            <li><span class="ing-name">麻の実油（ヘンプシードオイル）</span><span class="ing-amount"><b>小さじ1</b> （あれば。仕上げ用）</span></li>
+          </ul>
+          <h4>作り方</h4>
+          <ol class="steps">
+            <li>米は通常どおりに炊く。</li>
+            <li>麻の実のむき実は、油をひかないフライパンで<b>弱火で軽く</b>乾煎りする（2〜3分）。むき実は油分を含んで焦げやすいので、炒りすぎないのが基本。火から下ろす目安は「ほんのり香ばしい香りが立ったら」。</li>
+            <li>白ごまも同じフライパンで香りが立つまで炒る。</li>
+            <li>炊きたてのごはんに、乾煎りした麻の実のうち混ぜ込み用50g、炒りごま、塩を加え、麻の実油があれば回しかけて、切るように混ぜる。ごはんの熱で麻の実の油分がなじみ、コクが広がる。</li>
+            <li>4等分して好みの形に握る。残りの麻の実30gをバットに広げ、おにぎりの表面にまぶし付ける。</li>
+            <li>そのまま、または海苔を巻いてどうぞ。まぶした実は時間が経つとしっとりしてくるので、食べる直前にまぶすのがおすすめ。</li>
+          </ol>
+          <p class="point"><b>比率の考え方：</b> 販売者の推奨には「米の約3割」という高比率の例もありますが、このレシピでは炊き上がりのごはん（約500g）に対して麻の実80g、およそ16%に設定しました。理由は「油分の多いむき実を増やしすぎると、ごはんがまとまりにくく、食感も重くなる」こと。量だけでなく、乾煎りで香りを立て、表面にもまぶすことで、知覚できる存在感を確保する設計です。</p>
+          <p class="point"><b>握るときのコツ：</b> 混ぜ込みの50gでごはん全体にコクを回し、表面のまぶし30gでひと口目から香ばしさを立てるのが、この配合の狙いです。むき実の油分でごはんの粘りが少し弱くなるので、握るときはラップで包んで形を整えると崩れにくくなります。まぶした実は、握ったあとに手のひらで軽く押さえると定着しやすくなります。麻の実油は好みで仕上げの風味付けに使います。</p>
+          <p class="var-note"><b>代用とアレンジ：</b> 麻の実油は加熱に弱いので、使う場合は必ず仕上げに。味噌を表面に薄く塗って焼く「麻の実味噌の焼きおにぎり」も国内に前例のある食べ方で、香ばしさを焼きで補強できます。むき実が手に入らない場合、殻付き（ホール）は食感が硬くおにぎりには向かないので、このレシピはむき実前提です。ごまの一部をえごま（No.56）に替えると、香りの方向が少し変わります。</p>
+        </div>
+      </article>
+      <article class="recipe" id="recipe-chicken-tinola">
+        <div class="r-photo">
+          <img loading="lazy" decoding="async" src="assets/recipe-chicken-tinola.webp" alt="鶏肉、青パパイヤ、生姜、戻した乾燥モリンガ葉を使った澄んだスープ。" />
+          <span class="r-badge">フィリピンの澄んだ鶏スープ ・ スープ</span>
+        </div>
+        <div class="r-body">
+          <h3>フィリピンのチキン・ティノーラ</h3>
+          <div class="r-meta">
+            <span class="chip"><span class="time-emoji" aria-hidden="true">⏰</span>下準備約15分＋調理約30分</span>
+            <span class="chip">2人分</span>
+            <span class="chip">生姜が主軸、ターメリック不使用</span>
+          </div>
+          <div class="r-meta">
+            <button class="chip spice" data-open="moringa" type="button">モリンガ</button>
+            <button class="chip spice" data-open="ginger" type="button">生姜</button>
+          </div>
+          <p class="intro">ティノーラは、生姜を主軸にした澄んだスープに鶏肉と青パパイヤを煮込み、仕上げにモリンガの葉（現地名マルンガイ）をたっぷり加える、フィリピンの代表的な家庭料理です。味の決め手は魚醤パティス。<br>同じ東南アジアの鶏スープでも、インドネシアのソトアヤムとは正反対の顔です。ソトはターメリックで黄金色に染め、スパイスペーストと春雨・ゆで卵で食べる一杯。ティノーラはターメリックを使わず色は澄んだまま、生姜一本の香りで、パパイヤの実と葉物が入り、ごはんと一緒に食べるスープです。「金色のソト、澄んだティノーラ」と並べると、見分けがつきやすくなります。<br>日本では生のモリンガ葉が手に入りにくいので、このレシピでは図鑑項目が扱う乾燥刻み葉を戻して使います。</p>
+          <h4>材料（2人分）</h4>
+          <ul class="ing">
+            <li><span class="ing-name">鶏もも肉</span><span class="ing-amount"><b>1枚（約300g）</b> （一口大に切る。手羽元6本でも可）</span></li>
+            <li><span class="ing-name">青パパイヤ</span><span class="ing-amount"><b>約200g</b> （1/4個ほど。皮と種を取り、くし形に切る）</span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="moringa">モリンガ（乾燥刻み葉）</button></span><span class="ing-amount"><b>5g</b> （大さじ2〜3ほど）</span></li>
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="ginger">生姜</button></span><span class="ing-amount"><b>30g</b> （薄切り）</span></li>
+            <li><span class="ing-name">玉ねぎ</span><span class="ing-amount"><b>1/2個</b> （薄切り）</span></li>
+            <li><span class="ing-name">にんにく</span><span class="ing-amount"><b>2片</b> （つぶす）</span></li>
+            <li><span class="ing-name">ナンプラー（パティスの代用）</span><span class="ing-amount"><b>大さじ1〜1と1/2</b></span></li>
+            <li><span class="ing-name">水</span><span class="ing-amount"><b>800ml</b></span></li>
+            <li><span class="ing-name">サラダ油</span><span class="ing-amount"><b>大さじ1</b></span></li>
+            <li><span class="ing-name">塩・こしょう</span><span class="ing-amount"><b>各少々</b></span></li>
+            <li><span class="ing-name">温かいごはん</span><span class="ing-amount"><b>2人分</b> （添える用）</span></li>
+          </ul>
+          <h4>作り方</h4>
+          <ol class="steps">
+            <li>乾燥モリンガは、ぬるま湯に10〜15分浸して戻し、水気を軽く絞る（戻し汁は捨ててよい）。青パパイヤは下ごしらえをしておく。</li>
+            <li>鍋に油を熱し、にんにく、玉ねぎ、生姜を中火で炒める。玉ねぎが透き通って生姜の香りが立ったら、鶏肉を加え、表面の色が変わるまで炒める。</li>
+            <li>ナンプラー大さじ1を加えてひと混ぜし、水を注ぐ。沸いたらアクを取り、弱めの中火で15分ほど煮る。</li>
+            <li>青パパイヤを加え、やわらかくなるまで8〜10分煮る。</li>
+            <li>戻したモリンガを加え、1〜2分煮て火を止める。葉物は煮すぎると色と香りが飛ぶので、仕上げに加えるのが現地の作り方。</li>
+            <li>塩・こしょうと、ナンプラーの残りで味を調える。器に盛り、温かいごはんを添えてどうぞ。食べるときはスープをごはんにかけながら。</li>
+          </ol>
+          <p class="point"><b>乾燥モリンガの使い方：</b> 生葉は、枝からしごいて外し、スープの仕上げにひと握り入れるのが現地の姿です。乾燥刻み葉は生葉より香りが凝縮して土っぽさが出て、食感はやわらかく、色も深い緑になります。戻してから加えるとスープの中でふっくら開きます。スープに直接入れる方法もありますが、その場合は刻みが細かく広がるので、戻して使うほうが葉の存在感が残ります。使用量は5g（大さじ2〜3ほど）。乾燥葉を使うスープの実例では2人分で大さじ1〜2ほどが一般的ですが、ティノーラでは葉が主役の一つなのでやや多めにし、それでも生葉の水分換算（2人分＝生葉約30g分で、乾燥なら7〜8g相当）よりは控えめにしました。乾燥葉は風味が凝縮しているので、換算どおりに増やすと、澄んだスープの中で土っぽさが前に出ます。生葉や冷凍葉が手に入る場合は、約30g（ゆるく詰めて1カップほど）を仕上げに加えてください。</p>
+          <p class="var-note"><b>代用とアレンジ：</b> 青パパイヤが手に入らないときは、ハヤトウリ1個が代用になります。これは日本向けの苦肉の策ではなく、フィリピン本国でも正式に使われる選択肢です。パティス（フィリピンの魚醤）はナンプラーで代用できます。現地ではモリンガの代わりに、または一緒に、唐辛子の葉を使う家庭も多くあります（日本では入手困難なため、このレシピではモリンガ一本にしています）。ほうれん草や小松菜への置き換えは、モリンガの料理でなくなるので、このレシピでは採りません。</p>
+        </div>
+      </article>
+      <article class="recipe" id="recipe-rose-falooda">
+        <div class="r-photo">
+          <img loading="lazy" decoding="async" src="assets/recipe-rose-falooda.webp" alt="淡いピンクのローズミルクにバジルシードと細麺を重ね、バニラアイスとピスタチオを飾ったファルーダ。" />
+          <span class="r-badge">インドの飲むデザート ・ 甘いもの</span>
+        </div>
+        <div class="r-body">
+          <h3>ローズ・ファルーダ</h3>
+          <div class="r-meta">
+            <span class="chip"><span class="time-emoji" aria-hidden="true">⏰</span>下準備約30分（バジルシードの吸水時間を含む）＋仕上げ約10分</span>
+            <span class="chip">2人分（グラス2杯）</span>
+            <span class="chip">冷やして作る</span>
+          </div>
+          <div class="r-meta">
+            <button class="chip spice" data-open="basilseed" type="button">スイートバジルシード</button>
+          </div>
+          <p class="intro">ファルーダは、ペルシャに起源を持ち、インドで育った「飲み物とデザートの中間」の一品です。ローズシロップで色づけた冷たいミルクに、水で膨らませたバジルシード（サブジャ）と極細の麺を重ね、アイスクリームをのせる、層のデザート。その主役は、黒い粒が透明なゼリーに包まれて膨らんだ、バジルシードのつるんとした食感です。<br>材料を冷やしておけば、あとはグラスに重ねるだけ。バジルシードの吸水だけは、時間に余裕を持って先に済ませてください。</p>
+          <h4>材料（2人分）</h4>
+          <ul class="ing">
+            <li><span class="ing-name"><button class="ing-link" type="button" data-open="basilseed">スイートバジルシード</button></span><span class="ing-amount"><b>小さじ2</b></span></li>
+            <li><span class="ing-name">水（吸水用）</span><span class="ing-amount"><b>400mlほど</b></span></li>
+            <li><span class="ing-name">ファルーダ・セヴ（極細麺）</span><span class="ing-amount"><b>30g</b> ※製品によって原材料（とうもろこし澱粉、小麦粉など）が異なります。購入時に原材料表示を確認してください</span></li>
+            <li><span class="ing-name">牛乳</span><span class="ing-amount"><b>400ml</b> （よく冷やしたもの）</span></li>
+            <li><span class="ing-name">ローズシロップ</span><span class="ing-amount"><b>大さじ4〜6</b> （甘さと色は好みで調整）</span></li>
+            <li><span class="ing-name">バニラアイスクリーム</span><span class="ing-amount"><b>2スクープ</b></span></li>
+            <li><span class="ing-name">ピスタチオ（刻む）</span><span class="ing-amount"><b>少々</b> （あれば・仕上げ用）</span></li>
+          </ul>
+          <h4>作り方</h4>
+          <ol class="steps">
+            <li>バジルシードをボウルに入れ、水400mlほど（小さじ1あたり水200mlが目安）を注ぎ、浮いている種も水に浸るよう一度軽く混ぜてから、15〜30分置く。水は多めが安全で、余った水は後で切ります。一粒ずつ透明なゼリーの膜に包まれて膨らんだら、ざるで水気を切る。製品に吸水方法の表示がある場合は、その表示に従ってください。<b>乾燥した種子をそのまま飲み込まないこと。必ず十分に吸水させてから使います</b>（詳しくは下の注意を参照）。</li>
+            <li>ファルーダ・セヴは、熱湯で表示どおりに茹で、冷水で冷やして水気を切る。長い場合は3〜4cmに切る。</li>
+            <li>牛乳にローズシロップを混ぜ、ローズミルクを作る。グラスと材料はすべて冷えた状態にしておく。</li>
+            <li>グラスに、戻したバジルシード、セヴ、ローズミルクの順に重ねて注ぐ。層がうっすら分かれるのがファルーダらしい姿。</li>
+            <li>バニラアイスクリームをのせ、刻んだピスタチオを散らして完成。太めのストローとスプーンを添えてどうぞ。</li>
+          </ol>
+          <p class="var-note"><b>⚠ バジルシードの扱い：</b>バジルシードは、乾燥したまま飲み込むと体内で水を吸って膨らむ性質があります。必ず水で十分に膨らませてから使ってください（項目 No.85 の注意と同内容）。戻したものはその日のうちに使い切り、作り置きはしません。</p>
+          <p class="point"><b>層の核は「ローズミルク＋バジルシード」：</b> ファルーダの原型を支えているのは、ローズ色のミルクと膨らんだバジルシードの組み合わせで、麺は食感の脇役です。だから麺を代用しても、この2つが揃えばファルーダとして成立します。逆に、バジルシードを抜くと別物になります。</p>
+          <p class="var-note"><b>代用とアレンジ：</b> ファルーダ・セヴはインド食材店や通販で「セヴ」「セヴィヤン」として買える場合があります。手に入らない場合の代用は、細いビーフン（米粉麺）30gを短く切って使う形が最も近く、差は「つるみが弱く、ほぐれやすい」程度です。春雨でも作れますが、弾力が強く太さもあるので、原型の「やわらかく滑る」食感からは一番離れます。使う場合は短く切り、量を控えめに。ローズシロップが無い場合は、食品用ローズウォーター小さじ1/2ほど＋砂糖シロップ（砂糖大さじ2を同量のお湯で溶いたもの）を牛乳に加える手作りシロップで代用できます（色は淡くなります）。いずれも本式とは風味が変わる「代用」です。</p>
+        </div>
+      </article>
+
     </div>
 
     <div class="choi" id="choi-tashi">
@@ -5573,7 +5786,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
     </div>
 
     <div class="shelf-stats">
-      <div class="shelf-stat"><b><span id="shelfCount">0</span> / 100</b><span>棚のスパイス</span></div>
+      <div class="shelf-stat"><b><span id="shelfCount">0</span> / 105</b><span>棚のスパイス</span></div>
       <div class="shelf-stat"><b id="shelfBmStat">0 / 60</b><span>しおりしたレシピ</span></div>
       <div class="shelf-progress"><span class="sp-label">コレクションの進み具合</span><span class="sp-track"><i id="shelfProgressBar"></i></span></div>
     </div>
@@ -6588,13 +6801,13 @@ html[data-spice-photos="off"] .blend-photo{display:none}
       <button class="photo-pref-btn" type="button" data-photo-pref aria-pressed="true">図鑑の写真：ON</button>
     </div>
     <span class="en">Thank you for opening this little library.</span>
-    スパイス図鑑（全100種：No.01〜82＋🌿ハーブ枠H1〜H18・ブレンド13種・レシピ60品＋ちょい足し11）<br>
+    スパイス図鑑（全105種：No.01〜85＋🌿ハーブ枠H1〜H20・ブレンド13種・レシピ64品＋ちょい足し11）<br>
     香りの感じ方には個人差があります。分量は目安として、少しずつ好みに寄せてください。
     <div class="copyright">
       <span class="room cinzel">MIRROR ROOM</span>
       <span class="copy">© 2026 MIRROR ROOM — by Naya × Nay × Omochi</span>
     </div>
-    <p class="sources">画像について：本ページの画像（市場のスパイス・全100種のスパイス・ハーブ・和スパイス・完成料理60品・イラスト3点）はすべて、この図鑑のためにAIで生成したオリジナル画像です。第三者の写真は使用していません。<br>各スパイスの色・形・質感は実物に忠実に作っていますが、実写ではないため、実際の商品や実物とは細部の見え方が異なる場合があります。図解の数値（スコヴィル値・保存期間など）は代表的な目安で、品種や商品によって変わります。</p>
+    <p class="sources">画像について：本ページの画像（市場のスパイス・全105種のスパイス・ハーブ・和スパイス・完成料理64品・イラスト3点）はすべて、この図鑑のためにAIで生成したオリジナル画像です。第三者の写真は使用していません。<br>各スパイスの色・形・質感は実物に忠実に作っていますが、実写ではないため、実際の商品や実物とは細部の見え方が異なる場合があります。図解の数値（スコヴィル値・保存期間など）は代表的な目安で、品種や商品によって変わります。</p>
   </div>
 </footer>
 
@@ -8430,6 +8643,63 @@ var SPICES = [
     mania:"世界の酸味スパイスを並べると地図が描けます。南インドはタマリンド、北インドはアムチュールとアナルダナ、中東はスマック、そしてスリランカはゴラカ。ゴラカの実は小さなかぼちゃのような形で、割って干すと黒い三日月に化けます。「ガルシニア」の名でサプリ売り場に並ぶこともある実ですが、この図鑑ではあくまでスリランカの食卓の酸味として紹介します。味の仕事が本業の実です。"
   },
   {
+    id:"hempseed", no:"83", name:"麻の実", en:"Hemp Seed", alias:"麻の実 あさのみ 麻の実ハーツ ヘンプシード ヘンプ Hemp Seed",
+    latin:"Cannabis sativa（アサ科）",
+    img:"assets/hempseed.webp", alt:"小皿にゆったり盛った麻の実のむき実と、リネンの上に散らした殻付きの実",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"殻付きはパリッと香ばしく、むき実はごまよりもまろやかで、ナッツのようなやさしいコク。クセが少なく、ほかの味を邪魔しません。",
+    heat:0, aroma:1,
+    trivia:"七味唐辛子の中でいちばん大きな粒が、この麻の実。縄文時代の遺跡からは麻の種子が出土していて、食用にされていたと考えられています。とても古くから、日本の暮らしと関わってきた食材です。",
+    origin:"中央アジア", part:"種子（実）", form:"ホール（殻付き）／むき実／油",
+    component:"日本食品標準成分表に載る乾燥種子（発芽防止処理がされた市販品）では、たんぱく質が約3割。必須アミノ酸9種をすべて含みます。油分の中心はリノール酸とα-リノレン酸。えごま（No.56）と並ぶ「栄養の詰まった実」です。",
+    uses:["七味唐辛子の材料として（図鑑のブレンドからもたどれる実）", "むき実をサラダや和え物、ごはんにパラリと", "麻の実油（ヘンプシードオイル）を仕上げに回しかけて"],
+    boxA:"殻付き（ホール）", seedText:"七味に入っているのはこの形。パリッとした食感が担当で、炒って塩少々でも香ばしいおつまみになります。",
+    boxB:"むき実", powderText:"殻をむいたやわらかい実。そのまま食べやすく、サラダやヨーグルト、スープのトッピングに。油は熱に弱いので加熱せず仕上げに。",
+    pairing:"ごま（No.57）、えごま（No.56）、味噌、唐辛子",
+    storage:"油分が多い実なので、密閉して冷暗所。開封後は冷蔵が安心です。",
+    access:"◎ 身近なところに：七味唐辛子としてならスーパーでいつでも。むき実や油は健康食品店・通販で、ホールはスパイス専門店や通販にあります。",
+    sub:"ごまとえごまで「香ばしい実」の役割は代用できます。ただし麻の実のまろやかなコクとパリッとした殻の食感は、この実ならではです。",
+    mania:"名前から誤解されがちですが、食品用の麻の実と栽培用の種子は区別が必要です。食品にはTHCの残留限度などの基準があり、栽培や種子の輸入には別途法律上の規制と必要な手続きがあります。食用には、国内で食品として適法に流通している麻の実を選びましょう。"
+  },
+  {
+    id:"colanut", no:"84", name:"コーラナッツ", en:"Kola Nut", alias:"コーラナッツ コーラの実 Kola Nut Cola Nut",
+    latin:"Cola acuminata／Cola nitida（アオイ科）",
+    img:"assets/colanut.webp", alt:"木の板に置いた乾燥コーラナッツのホールと、自然に割って断面を見せた実",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"まず強い苦みと渋み。タンニンのキュッと締まる感じの奥に、ほのかな甘い香り。単体でおいしく食べる実ではなく、「苦みと香りの素」として使う実です。",
+    heat:0, aroma:1,
+    trivia:"炭酸飲料「コーラ」の名前の由来になった実。1886年に生まれたコカ・コーラも、最初はこの実の抽出物を使っていました。",
+    origin:"西アフリカ（熱帯雨林）", part:"種子", form:"乾燥ホール／パウダー",
+    component:"カフェインを含む実で、含有量は種類や製品によって異なります。ほかにカカオと同じテオブロミン、渋みのもとのタンニン。",
+    uses:["手作りコーラの素に、本来の材料として", "西アフリカでは生の実を噛む嗜好品として、客人を迎える贈り物にも", "苦み付けに、少量を煮出して飲み物やソースの隠し味に"],
+    boxA:"ホール（乾燥）", seedText:"乾燥品は硬いので、使う分だけ砕くか削って。苦みが強いので、最初はほんの少量から試してください。",
+    boxB:"パウダー", powderText:"粉ならコーラの素にそのまま混ぜ込めます。カフェインを含む実なので、分量は「スパイスのひとつ」ではなく、カフェインを摂ることとして意識するのが安全です。",
+    pairing:"シナモン、クローブ、バニラ、柑橘類、砂糖",
+    storage:"密閉・遮光・乾燥した場所で。カフェインを含むので、子どもの手の届かない場所に。",
+    access:"△ 専門店・通販向き：スパイス専門店や輸入食材店、通販で。日本では粉末（パウダー）で売られていることが多く、ホールはさらに見かけにくいです。スーパーではまず見かけません。",
+    sub:"完全な代用はありません。図鑑の「手作りコーラの素」でも\"あれば\"枠の材料で、なくてもコーラは作れます。苦みとカフェインだけを寄せるなら濃いコーヒーやカカオニブ（No.81）少量でも雰囲気は出ますが、風味は別物です。",
+    mania:"西アフリカでは単なる嗜好品ではなく、客人への贈り物や儀式に使われる、社会的な意味を持つ実。生産量の半分以上はナイジェリアが占めます。「コーラ」という名前そのものが、この実から来ています。 ⚠ 注意：カフェインを含む実です。子どもや妊娠中の方は、摂取を避けるか、医療専門家に確認してください。カフェインに弱い方も同様に慎重に。カフェイン量が分からない製品を、ふつうのスパイスと同じ感覚で使うことは避けてください。夕方以降の摂取も、眠りのためには控えたほうが無難です。"
+  },
+  {
+    id:"basilseed", no:"85", name:"スイートバジルシード", en:"Sweet Basil Seed（Sabja / Tukmaria）", alias:"スイートバジルシード バジルシード サブジャ トゥクマリア Basil Seed Sabja Tukmaria",
+    latin:"Ocimum basilicum（シソ科）— バジル（H1）と同じ植物の種",
+    img:"assets/basilseed.webp", alt:"ガラスの器の水で膨らんだスイートバジルシードと、木のスプーンにのせた乾燥シード",
+    cat:["seed"], catLabel:"シード（実）",
+    flavor:"味も香りも、ほぼありません。主役は味ではなく、水で膨らんでできる透明なゼリーの、つるんとした食感と見た目です。",
+    heat:0, aroma:0,
+    trivia:"インドではサブジャ、トゥクマリアとも呼ばれます。葉のバジル（H1）とは同じ植物なのに、種はまったく別の食材として生きてきました。",
+    origin:"熱帯アジア（インド〜東南アジア）。栽培はのちに地中海沿岸にも広がりました。", part:"種子", form:"乾燥シード",
+    component:"種の表面の粘質物（食物繊維）が水を吸ってゼリー状に膨らみます。黒い芯を透明な膜が包む姿が、この食材のすべてです。",
+    uses:["ファルーダ（ローズシロップとミルクの飲むデザート）に", "レモネードやフルーツジュースに沈めて、食感のアクセントに", "かき氷やヨーグルト、フルーツポンチのトッピングに"],
+    boxA:"乾燥シード（戻す前）", seedText:"ごまより小さい黒い粒。小さじ1に水200mlほどを目安に、15〜30分ほど浸すと、一粒ずつ透明なゼリーの膜に包まれて大きく膨らみます（製品の表示がある場合は、そちらに従ってください）。膨らむ様子に驚くので、最初は少量から。",
+    boxB:"戻した状態", powderText:"冷たい飲み物に沈めて使います。グラスの底に沈むので、太めのストローかスプーンを添えると最後まで楽しめます。戻したものはその日のうちに使い切って。",
+    pairing:"ローズ、ミルク、レモン、ココナッツミルク、バニラアイス",
+    storage:"乾燥状態で密閉・常温保存。湿気で固まらないよう注意。",
+    access:"○ インド食材店・通販で手に入る：輸入食材店などで販売されています。スーパーの棚では見かけにくい部類です。",
+    sub:"チアシードが食感の方向の近い代用。ただしチアは戻すのに30分以上かかり、粒同士がまとまるとろみが出るので、仕上がりは少し変わります。「粒のつるん感」だけならタピオカやナタデココでも。",
+    mania:"ファルーダはペルシャに起源があるとされ、インドで育った「飲み物とデザートの中間」の一品。その黒い粒の正体がこの種です。間違えやすいのがホーリーバジル（H18）の種ですが、市販のバジルシードはスイートバジルの種。同じ Ocimum の仲間でも、葉を愛でる種と、種を食べる種で道が分かれました。 ⚠ 注意：乾燥した種子をそのまま飲み込まないでください。体内で水を吸って膨らむ性質があるので、必ず十分に水で膨らませてから使います。"
+  },
+  {
     id:"holybasil", no:"H18", name:"ホーリーバジル（ガパオ葉）", en:"Holy Basil / Tulsi", alias:"ホーリーバジル トゥルシー カパオ ガパオ バイカパオ Holy Basil Tulsi Kaprao",
     latin:"Ocimum tenuiflorum（シソ科）",
     img:"assets/img-42f09dd8c5ccd7e5.webp", alt:"木の板にのせた、淡い紫の花穂をつけたホーリーバジルの枝葉（葉は無傷でつやがある）",
@@ -8448,6 +8718,46 @@ var SPICES = [
     access:"△ アジア食材店で生・冷凍を見かけることがありますが、流通は少なめ。種や苗は手に入りやすく、夏の鉢植え栽培が確実な入手ルートです。",
     sub:"スイートバジル（No.H1）で代用できます（この図鑑のガパオ風ごはんもその家庭版）。ただし香りは甘い方向に寄り、辛みと野性味は控えめになります。",
     mania:"バジルの仲間は「別種」が多いのが面白いところ。スイートバジル（No.H1）とタイバジル（No.H16）は同じ種の変種違いですが、ホーリーバジルは学名からして別の種。インドではヒンドゥーの聖草「トゥルシー」として、家の庭に小さな祭壇を設けて祀る習慣があり、葉には緑のタイプと紫がかったタイプがあります。タイではこの葉が料理名になるほど主役級で、「ガパオ」と言えばまずこの葉のこと。これでスイート／タイ／ホーリーの「バジル三兄弟」が図鑑に揃いました。見分けは、ホーリーが一番ギザギザした葉と強い辛み、タイは紫の茎、スイートは丸みのある葉と甘い香りです。"
+  },
+  {
+    id:"savory", no:"H19", name:"セイボリー", en:"Savory / Summer Savory", alias:"セイボリー サマーセイボリー セーボリー Savory Summer Savory ボーネンクラウト",
+    latin:"Satureja hortensis（シソ科）",
+    img:"assets/savory.webp", alt:"陶器の小皿に盛った乾燥セイボリーのリーフと、木の板に置いた細い葉の生の枝",
+    cat:["herb"], catLabel:"リーフ（乾燥）", herb:true,
+    herbNote:"🌿 ハーブ枠：ヨーロッパの豆料理に欠かせない香り葉です。タイム（No.H5）やマジョラム（No.H12）の親戚で、乾燥リーフを主役に収録しています。",
+    flavor:"タイムに似たピリッとしたスパイシーさに、マジョラムのような甘みとミントのニュアンスが混ざる、温かみのある香り。オレガノやタイムよりやや軽やかで、豆料理にすっとなじみます。",
+    heat:0, aroma:3,
+    trivia:"ドイツ語では Bohnenkraut＝「豆のハーブ」。名前そのものが、いちばんの使い道を教えてくれます。",
+    origin:"地中海沿岸", part:"葉（茎葉）", form:"乾燥リーフ／生リーフ",
+    component:"香りの中心はカルバクロール（オレガノと共通の成分）で、γ-テルピネンやチモールも。タイムの親戚らしい、しっかりした香りの構成です。",
+    uses:["白インゲンやレンズ豆の煮込みに、煮はじめから一緒に", "いんげん豆とベーコンの炒め煮（ドイツの家庭料理の組み合わせ）", "ソーセージや詰め物、肉の煮込みの香り付けに"],
+    boxA:"乾燥リーフ", seedText:"乾燥しても香りが残りやすく、長く煮込む料理が得意。指で軽く揉んでから加えると香りが立ちます。",
+    boxB:"生の葉", powderText:"生はやわらかく繊細な香り。仕上げ近くに加えるのが向いています。日本では苗や生葉の入手が難しいので、乾燥が主役です。",
+    pairing:"豆、じゃがいも、トマト、豚肉、タイム、ローリエ",
+    storage:"密閉・遮光で常温。香りが強いので単独容器で、半年〜1年を目安に。",
+    access:"△ 専門店・通販向き：スパイス専門店や通販で。スーパーのハーブ棚では、まず見かけません。",
+    sub:"タイムとマジョラムを半量ずつ混ぜると、香りの方向が近い代用になります。ペッパリーな刺激だけ寄せたいときは、黒こしょうをほんの少々足すと雰囲気が近づきます。",
+    mania:"南フランスのハーブミックス「エルブ・ド・プロヴァンス」の伝統的な構成員の一つ。古代ローマ時代から料理の風味付けに使われていたハーブの一つ。親戚のウィンターセイボリー（Satureja montana）は多年草で、香りがもっと強く苦みもありますが、この項目で扱うのはサマーセイボリーのほうです。市販品には種が明記されていないものもあり、その場合はどちらの種か断定せずに選びます。"
+  },
+  {
+    id:"moringa", no:"H20", name:"モリンガ", en:"Moringa / Drumstick Tree", alias:"モリンガ ワサビノキ マルンガイ Moringa Drumstick Tree",
+    latin:"Moringa oleifera（ワサビノキ科）",
+    img:"assets/moringa.webp", alt:"木の板に広げたモリンガの生葉の枝と、乾燥刻み葉の小皿",
+    cat:["herb"], catLabel:"リーフ（乾燥／粉末）", herb:true,
+    herbNote:"🌿 ハーブ枠：インド原産の木の葉です。葉を食べるハーブとして、乾燥リーフとパウダーで収録しています。",
+    flavor:"葉はほんのりした青みとやさしい苦みのある、素朴な葉物野菜の味。パウダーは鮮やかな緑で、抹茶に似た色合いながら香りはもっと土っぽく穏やかです。",
+    heat:0, aroma:1,
+    trivia:"和名は「ワサビノキ」。根にワサビのような辛味があることが名前の由来とされます。属名の Moringa は、タミル語の murungai（ねじれた莢）から。",
+    origin:"インド北西部（ヒマラヤ山脈南麓）", part:"葉（若い莢や種子も食べられます）", form:"乾燥リーフ（刻み）／パウダー",
+    component:"葉にはたんぱく質やビタミン、ミネラルなどが含まれ、各地で食材として利用されています。この項目で扱うのは葉で、根や樹皮、濃縮した抽出物は、葉とは性質の違うものとして区別します。",
+    uses:["フィリピンのチノラ（鶏肉と青パパイヤのスープ）に葉を加えて", "スープや味噌汁に、刻み葉をそのままパラリと", "パウダーをお湯で溶いてお茶のように、スムージーやヨーグルトにも"],
+    boxA:"乾燥リーフ（刻み）", seedText:"汁物にそのまま入れられる手軽さが魅力。青みが少し残るので、緑を足したいスープに。",
+    boxB:"パウダー", powderText:"溶かして使う形。色は鮮やかな緑ですが、熱を通しすぎると色がくすむので、仕上げに加えるのがきれいです。",
+    pairing:"鶏肉、青パパイヤ、ココナッツミルク、生姜、魚のスープ",
+    storage:"密閉・遮光で常温。パウダーは湿気を吸いやすいので、使う分だけ取り出して。",
+    access:"○ 健康食品店・通販で見つけやすい：刻みとパウダーの形があります。スーパーでは置いていない店も多いので、通販が確実です。",
+    sub:"葉物の感じだけなら、ほうれん草やモロヘイヤで食感は寄せられます（風味は別物）。パウダーの緑色だけ借りるなら抹茶少量でも。どちらも「代用」と分かる形で。",
+    mania:"フィリピンでは「マルンガイ」と呼ばれ、家庭の庭先に植えられるほど身近な葉物。インドでは若い莢（細長い姿から英語で\"ドラムスティック\"）をサンバルなどのカレーに入れます。種子から採れる油は「ベン油」と呼ばれ、香料の溶剤や精密機械の潤滑にも使われてきたとされます。一本の木の、葉・莢・種・油まで使い切る植物です。"
   }
 ];
 
@@ -8953,9 +9263,10 @@ var BOTTLE_COLOR = {
   mahleb:"#C9B18A", anardana:"#7A2E35", kasurimethi:"#7C9A4E", garlic:"#EFE6D8",
   urfa:"#5E2320", tasmanian:"#3A3040", qinghuajiao:"#7A9A3F", pimenton:"#B23A1F",
   aoyuzu:"#9DBE4E", aotogarashi:"#58A83C", cubeb:"#4A3A2C", lemonmyrtle:"#8FA86B",
-  wattleseed:"#6B4A2A", mastic:"#EFE3C2", blackcumin:"#3A3230", mace:"#C4502A", celeryseed:"#8A7A4A", cacaonib:"#4A2E1E", goraka:"#3E2A1C", holybasil:"#5E8F4A"
+  wattleseed:"#6B4A2A", mastic:"#EFE3C2", blackcumin:"#3A3230", mace:"#C4502A", celeryseed:"#8A7A4A", cacaonib:"#4A2E1E", goraka:"#3E2A1C", holybasil:"#5E8F4A",
+  hempseed:"#E2D3B3", colanut:"#6B4226", basilseed:"#23201D", savory:"#7A8F5A", moringa:"#5E9A4A"
 };
-/* 瓶ラベル用の絵文字マップ（全100種） */
+/* 瓶ラベル用の絵文字マップ（全105種） */
 var SPICE_EMOJI = {
   cumin:"🫘", chili:"🌶️", turmeric:"🟠", coriander:"🌱", cardamom:"🫛",
   cinnamon:"🪵", clove:"🌰", pepper:"⚫", staranise:"⭐", mustard:"🌻",
@@ -8975,7 +9286,8 @@ var SPICE_EMOJI = {
   pandan:"🌴", mitsuba:"☘️", konome:"🌱", thaibasil:"🌿", rosepetal:"🌹",
   mahleb:"🍒", anardana:"🫐", kasurimethi:"🍃", garlic:"🧄", urfa:"🟣",
   tasmanian:"🏔️", qinghuajiao:"🟢", pimenton:"🔥", aoyuzu:"🍋", aotogarashi:"🌶️",
-  cubeb:"⚫", lemonmyrtle:"🌿", wattleseed:"☕", mastic:"💧", blackcumin:"🖤", mace:"🪸", celeryseed:"🥬", cacaonib:"🍫", goraka:"🟤", holybasil:"🌿"
+  cubeb:"⚫", lemonmyrtle:"🌿", wattleseed:"☕", mastic:"💧", blackcumin:"🖤", mace:"🪸", celeryseed:"🥬", cacaonib:"🍫", goraka:"🟤", holybasil:"🌿",
+  hempseed:"🥜", colanut:"🟤", basilseed:"🫧", savory:"🌿", moringa:"🍃"
 };
 
 function loadIdSet(key){
@@ -9514,7 +9826,7 @@ refreshShelfUI();
           q: "シナモン、クローブ、ナツメグを混ぜたような香りがする、ジャマイカ原産の「1種類だけ」のスパイスは？",
           exp: "オールスパイスはジャマイカ原産の、単一の果実からなるスパイス。3つのスパイスが混ざったような香りから名付けられました。ブレンドではなく1種類、というのがマニアックなポイント。ジャークチキンに欠かせません。" },
         /* 第8版で追加した14問（名前当て）。知識IDは spice-name 形式で、復習文は REVIEW_TEXT 側に持つ。
-           ※追加14問を含むクイズ関連エントリ（45種）は、最新100種図鑑の個別エントリと照合済み（2026-11-30）。図鑑全100種の照合ではない。 */
+           ※追加14問を含むクイズ関連エントリ（45種）は、最新100種図鑑の個別エントリと照合済み（2026-11-30）。図鑑全105種の照合ではない。 */
         { id: "vanilla-name", spice: "vanilla", kind: "香り", format: "identify", choices: ["vanilla", "rosemary", "blackpepper"],
           q: "ランの仲間の果実のさや。甘く濃厚な香りで、アイスクリームや世界中のデザートの土台になるスパイスは？",
           exp: "バニラはランの仲間の果実（鞘）。花が咲いてから実が育つまで約9か月、収穫後の発酵・乾燥にも数か月かかる、手間のかたまりのようなスパイスです。主産地はマダガスカルです。" },
