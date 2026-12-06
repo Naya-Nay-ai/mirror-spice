@@ -533,6 +533,12 @@ html.spice-page-switch .page-section.active{animation:pageIn .28s ease}
 #recipeModal .modal{position:relative}
 #recipeModal .recipe{border:none; border-radius:0; box-shadow:none}
 #recipeModal .recipe .r-photo{aspect-ratio:16/7.6}
+/* Falooda detail only: closer crop like the other drinks; preserve thumbnail and asset.
+   Anchor at top so the ice cream stays visible while lower glass may crop. */
+#recipeModal #recipe-rose-falooda .r-photo img{
+  transform:scale(1.4);
+  transform-origin:50% 0%;
+}
 #recipeModal .recipe .r-body{padding:20px 22px 26px}
 #recipeModal .m-close{z-index:3}
 /* ---------- CHOI-TASHI MINI CORNER ---------- */
