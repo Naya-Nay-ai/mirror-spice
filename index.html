@@ -508,6 +508,30 @@ section{padding:44px 0 6px}
 #recipeModal .modal{position:relative}
 #recipeModal .recipe{border:none; border-radius:0; box-shadow:none}
 #recipeModal .recipe .r-photo{aspect-ratio:16/7.6}
+/* 105種・64品 Preview｜レシピ画像の見切れ修正（2026-12-07） */
+/* 詳細ポップアップ：縦長・横長画像ともに全体を表示する。元画像は切り抜かない。 */
+#recipeModal .recipe .r-photo{
+  aspect-ratio:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:0;
+}
+#recipeModal .recipe .r-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:65vh;
+  object-fit:contain;
+}
+/* ローズ・ファルーダ：縦長写真だけサムネイルでも全体が分かるように。 */
+.recipe-thumb[data-recipe="recipe-rose-falooda"] .rt-photo{
+  background:var(--paper2);
+}
+.recipe-thumb[data-recipe="recipe-rose-falooda"] .rt-photo img{
+  object-fit:contain;
+}
+
 #recipeModal .recipe .r-body{padding:20px 22px 26px}
 #recipeModal .m-close{z-index:3}
 /* ---------- CHOI-TASHI MINI CORNER ---------- */
