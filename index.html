@@ -18,8 +18,9 @@ try{ if(location.hash === "#gate") history.replaceState(null, "", location.pathn
   "use strict";
   var MEASUREMENT_ID="G-N0JG8LWXGD";
   var CONSENT_KEY="mirrorSpiceGaConsentV1";
-  var PROD_HOST="mirror-spice.vercel.app";
-  var isProd=location.hostname===PROD_HOST;
+  /* Same GA4 property on both public mirrors; preview domains are excluded. */
+  var PROD_HOSTS=["mirror-spice.vercel.app","mirror-spice.lolipop-now.app"];
+  var isProd=PROD_HOSTS.indexOf(location.hostname)!==-1;
   var consent="";
   try{consent=localStorage.getItem(CONSENT_KEY)||"";}catch(e){}
   var started=false, lastSection=null;
@@ -1209,7 +1210,7 @@ html[data-spice-photos="off"] .blend-photo{display:none}
 
 /* GA4 opt-in: 初期状態ではGoogleタグを読み込まない */
 .spice-ga-banner[hidden]{display:none!important}
-.spice-ga-banner{position:fixed;z-index:9999;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:750px;margin:0 auto;padding:15px 18px;border:1px solid #b8a99b;border-radius:16px;background:#fffaf1;color:#302a28;box-shadow:0 10px 32px #1c1b1850;font:normal 14px/1.65 system-ui,-apple-system,sans-serif}
+.spice-ga-banner{position:fixed;z-index:9999;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:420px;margin:0 0 0 auto;padding:12px 14px;border:1px solid #b8a99b;border-radius:16px;background:#fffaf1;color:#302a28;box-shadow:0 10px 32px #1c1b1850;font:normal 14px/1.65 system-ui,-apple-system,sans-serif}
 .spice-ga-banner p{margin:0 0 10px}
 .spice-ga-banner .ga-actions{display:flex;gap:10px;flex-wrap:wrap}
 .spice-ga-banner button,.ga-settings-btn{cursor:pointer;padding:8px 16px;border:1px solid #7d6a58;border-radius:9px;background:#fffdf9;color:#352a20;font:inherit}
@@ -1224,8 +1225,8 @@ html[data-spice-photos="off"] .blend-photo{display:none}
 <body>
 
 <div id="spiceGaBanner" class="spice-ga-banner" role="region" aria-label="アクセス解析の設定" hidden>
-  <p><b>🌶️ アクセス解析について</b><br>
-  サイト改善のため、Google アナリティクス（GA4）で閲覧数や開いたスパイス・レシピを集計したいと考えています。許可した場合のみGoogleの計測タグを読み込み、Cookie等を利用します。名前、検索語、棚の保存内容、クイズ回答は送信しません。拒否してもサイトはそのまま使えます。</p>
+  <p><b>🌶️ アクセス解析のお願い</b><br>
+  図鑑をより良くするため、許可された場合のみGA4で閲覧数や人気のスパイス・レシピを集計します。GoogleのCookie等を使用することがあります。拒否してもサイトはそのまま使えます。詳しくはページ下部の案内をご覧ください。</p>
   <div class="ga-actions"><button id="spiceGaNo" type="button">許可しない</button><button id="spiceGaYes" class="ga-accept" type="button">アクセス解析を許可する</button></div>
 </div>
 
